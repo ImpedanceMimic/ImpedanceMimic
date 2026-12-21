@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ImpedanceMimic</title>
   <meta name="description" content="ImpedanceMimic: Learned Impedance as Action Space for Force-Accurate Motion Imitation.">
-  <!-- Remove after the review period so search engines can index the page. -->
-  <meta name="robots" content="noindex, nofollow">
+  <!-- Indexing enabled after ICLR 2027 acceptance. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Courier+Prime:wght@700&display=swap">
@@ -264,6 +263,7 @@
       .hero-title .accent { font-size: 2rem; }
       .hero-title .sub { font-size: 1.1rem; }
       .hero-logos { display: none !important; }
+      .hero-venue-badges { flex-direction: column; gap: 6px; }
       .hero-authors { font-size: .9rem; margin-top: .5rem; }
       .hero-btn { padding: 7px 14px; font-size: .86rem; }
       .nav-links { display: none; }
@@ -389,9 +389,28 @@
       .tabs { grid-template-columns: 1fr; gap: 8px; }
       .tabs button { padding: 9px 12px; }
     }
+    /* ── Venue badges (above authors in the hero) ── */
+    .hero-venue-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0.6rem 0 0; }
+    .hero-venue-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(229, 57, 53, 0.5);
+      background: linear-gradient(135deg, rgba(229, 57, 53, 0.18), rgba(100, 100, 100, 0.10)), rgba(10, 20, 36, 0.42);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      color: #fff; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em;
+      text-shadow: 0 1px 4px rgba(0,0,0,.35);
+    }
+    .hero-venue-badge .badge-highlight {
+      padding: 0.2rem 0.45rem; border-radius: 999px;
+      background: rgba(229, 57, 53, 0.85); color: #fff;
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .hero-authors-block { margin: 0.5rem 0 0; color: #45464d; font-size: 1.0rem; text-shadow: 0 0 10px rgba(255,255,255,.95); text-align: center; }
+    .hero-authors-block .author-name { font-weight: 600; }
+    .hero-authors-block .author-affil { font-size: 0.85rem; color: #606169; margin-top: 0.15rem; }
   </style>
 </head>
-<body data-logos="off">
+<body data-logos="on">
 <script>{ const t = new URLSearchParams(location.search).get('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; }</script>
 
 <!-- ── Navigation: hidden above the page, slides in once the hero has scrolled away ── -->
@@ -418,17 +437,28 @@
            data-bg="assets/videos/hero_bg.mp4" data-full="assets/videos/main.mp4"></video>
   </div>
   <div class="hero-overlay"></div>
+  <div class="hero-logos">
+    <a class="hero-logo" href="https://www.harvard.edu/" target="_blank" rel="noopener noreferrer"><img src="assets/logos/harvard.png" alt="Harvard University"></a>
+    <a class="hero-logo" href="https://kempnerinstitute.harvard.edu/" target="_blank" rel="noopener noreferrer"><img src="assets/logos/kempner.png" alt="Kempner Institute for the Study of Natural and Artificial Intelligence"></a>
+  </div>
   <div class="hero-content">
     <h1 class="hero-title">
       <span class="accent">ImpedanceMimic</span>
       <span class="sub">Learned Impedance as Action Space for Force-Accurate Motion Imitation</span>
     </h1>
-    <p class="hero-authors">Anonymous Authors</p>
+    <div class="hero-venue-badges">
+      <span class="hero-venue-badge">ICLR 2027</span>
+      <span class="hero-venue-badge">🏆 Best Paper — PhysWorldAI @ NeurIPS 2026</span>
+    </div>
+    <div class="hero-authors-block">
+      <p class="author-name">Matthias Jammot &nbsp;&middot;&nbsp; Pembe Gizem Özdil</p>
+    </div>
     <nav class="hero-links" aria-label="Resources">
       <a class="hero-btn" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Video</span></a>
-      <span class="hero-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Paper</span><span class="soon">under review</span></span>
+      <a class="hero-btn" href="https://arxiv.org/abs/2611.19153" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Paper</span></a>
       <a class="hero-btn" href="https://github.com/ImpedanceMimic/ImpedanceMimic" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>Code</span></a>
-      <span class="hero-btn" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Checkpoints</span><span class="soon">soon</span></span>
+      <a class="hero-btn" href="https://huggingface.co/ImpedanceMimic/ImpedanceMimic" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Checkpoints</span></a>
+      <a class="hero-btn" href="https://kempnerinstitute.harvard.edu/news/uncovering-the-hidden-intelligence-of-movement/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1m2 13a2 2 0 0 1-2-2V7m2 13a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2m-4-3H9M7 16h6M7 12h10"/></svg><span>Kempner News</span></a>
     </nav>
   </div>
 </header>
@@ -590,11 +620,12 @@
     <h2>Citation</h2>
     <div class="bibtex">
       <button type="button" class="copy" id="copy-bib">Copy</button>
-<pre><code id="bib">@misc{impedancemimic2026,
-  title  = {ImpedanceMimic: Learned Impedance as Action Space for Force-Accurate Motion Imitation},
-  author = {Anonymous Authors},
-  year   = {2026},
-  note   = {Under review}
+<pre><code id="bib">@inproceedings{jammot2026impedancemimic,
+  title     = {ImpedanceMimic: Learned Impedance as Action Space for Force-Accurate Motion Imitation},
+  author    = {Jammot, Matthias and {\"O}zdil, Pembe Gizem},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2611.19153}
 }</code></pre>
     </div>
   </div>
@@ -604,7 +635,12 @@
 <section class="band alt" id="acknowledgements">
   <div class="wrap narrow">
     <h2>Acknowledgements</h2>
-    <p class="center">Omitted for double-blind review.</p>
+    <p>This work has been made possible in part by a gift from the Chan Zuckerberg Initiative Foundation to establish the Kempner Institute for the Study of Natural and Artificial Intelligence at Harvard University.</p>
+    <p>Matthias Jammot is supported by the Luxembourg National Research Fund (FNR) through an AFR PhD Fellowship.</p>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 2.5rem; margin-top: 1.5rem; flex-wrap: wrap;">
+      <a href="https://kempnerinstitute.harvard.edu/" target="_blank" rel="noopener noreferrer"><img src="assets/logos/kempner.png" alt="Kempner Institute" style="height: 48px; width: auto;"></a>
+      <a href="https://www.fnr.lu/" target="_blank" rel="noopener noreferrer"><img src="assets/logos/fnr.png" alt="Luxembourg National Research Fund (FNR)" style="height: 40px; width: auto;"></a>
+    </div>
   </div>
 </section>
 
@@ -618,7 +654,7 @@
     </div>
     <div class="footer-links"><a href="#hero">↑ Back to top</a><a href="#video">Video</a><a href="#gains">Learned gains</a><a href="#results">Results</a></div>
   </div>
-  <div class="wrap footer-bottom">&copy; 2026 &nbsp;·&nbsp; Paper under review</div>
+  <div class="wrap footer-bottom">&copy; 2026</div>
 </footer>
 
 <div id="tip" hidden></div>
