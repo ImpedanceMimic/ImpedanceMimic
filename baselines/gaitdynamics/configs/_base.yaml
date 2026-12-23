@@ -1,0 +1,24 @@
+# GaitDynamics GRF refinement model with the upstream defaults (stanfordnmbl/GaitDynamics @ 8dc5aed: args.py,
+# model/model.py TransformerEncoderArchitecture, machine_specific_config.json).
+# The benchmark configs of this folder set `split` and `activities` only. The training clip list of a split is built
+# as in rl/train.py.
+fm_id: falisse8-v1            # subject models for the calcaneus forward kinematics (norm_cops), as in rl/configs
+material_run: material-run-003
+activities: [walk, stand, run, lateral, flexion, jump]
+window_len: 150               # 1.5 s at 100 Hz
+epochs: 7680                  # args.py --epochs default
+pseudo_dataset_len: 100       # machine_specific_config.json: windows per epoch = this × batch_size
+batch_size: 32                # machine_specific_config.json
+ema_interval: 1               # args.py --ema_interval
+ema_beta: 0.999               # DiffusionShellForAdaptingTheOriginalFramework: EMA(0.999)
+lr: 4.0e-4                    # TransformerEncoderArchitecture.get_optimizer: Adan(lr=4e-4, weight_decay=0.02)
+weight_decay: 0.02
+nlayers: 6
+ckpt_every: 997               # train_loop saves at epoch % 997 == 0
+# Inference. Upstream's example_usage/gait_dynamics.py feeds a trial whose pelvis heading range exceeds 45° unaligned
+# ('identity'). The model trains on +x-aligned trials only, so that rule makes it read cutting and jump clips as
+# backward or sideways motion. 'align' aligns every clip before inference, which raises the GRF correlation on lateral
+# and jump clips.
+eval_large_turn: align
+# Training exclusions of the upstream loader (all true = upstream). Evaluation never drops a clip.
+train_filters: {lumbar: true, wrong_cop: true, large_turn: true, short: true, jitter: true}

@@ -1,0 +1,4 @@
+# GaitDynamics, seen benchmark.
+# Released checkpoints: checkpoints/action_spaces/gaitdynamics/seen/seed<0-4>/
+split: allact_seen
+activities: [walk, stand, run, lateral, flexion, jump]

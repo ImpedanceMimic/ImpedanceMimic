@@ -1,0 +1,92 @@
+# Base config of the PHC and SimPoE ports. Every config of this folder is deep-merged over this file.
+# The simulation is that of the configs in rl/configs: same foot model (fm_id), contact material (material_run,
+# solref_tc) and inertia-scaled nominal PD gains.
+# env / networks / ppo follow PHC's env_im.yaml and learning/im.yaml (ZhengyiLuo/PHC @ 846988d); the comment next to a
+# key names the upstream setting it reproduces. The module docstring of baselines/phc/env_phc.py lists the ported
+# parts and the differences from upstream.
+fm_id: falisse8-v1
+material_run: material-run-003
+min_seg_len: 25
+max_seg_len: null
+method: phc
+
+env:
+  actuation: pd_fixed            # PHCEnv: absolute PD targets, offset = joint mid-range, scale = 0.7·range
+  # PD gains: the inertia-scaled nominal gains of rl/configs/_base.yaml. PHC's SMPL gains do not transfer to the
+  # Rajagopal model.
+  kp:  {hip: 400.0, knee: 400.0, ankle: 300.0, subtalar: 100.0, lumbar: 500.0}
+  kd:  {hip: 40.0,  knee: 40.0,  ankle: 30.0,  subtalar: 10.0,  lumbar: 50.0}
+  inertia_scale_gains: true
+  inertia_ref:
+    hip_flexion_r: 4.01095
+    hip_adduction_r: 3.98576
+    hip_rotation_r: 0.0719256
+    knee_angle_r: 0.657298
+    ankle_angle_r: 0.0229659
+    subtalar_angle_r: 0.0116203
+    hip_flexion_l: 4.01095
+    hip_adduction_l: 3.98593
+    hip_rotation_l: 0.0720911
+    knee_angle_l: 0.657954
+    ankle_angle_l: 0.0231709
+    subtalar_angle_l: 0.0120719
+    lumbar_extension: 6.46484
+    lumbar_bending: 6.48082
+    lumbar_rotation: 1.02323
+  ctrl_limit: {hip: 275.0, knee: 300.0, ankle: 150.0, subtalar: 50.0, lumbar: 160.0}
+  qvel_limit: 100.0
+  obs_clip: 100.0
+  solref_tc: 0.04
+  cuda_graph: true
+  fall_height: 0.4               # pelvis height (m) of the fall rule shared by every method (survival metric)
+  # PHC env_im.yaml
+  phc_term_dist: 0.25            # terminationDistance (m), training only; scoring uses phc_term_dist_eval
+  phc_term_dist_eval: 0.0        # scoring: 0 = the benchmark rule (fall_height only); 0.5 = PHC's im_eval
+  power_coeff: 0.0005            # power_coefficient (power_reward: True)
+  phc_reward_specs: {k_pos: 100, k_rot: 10, k_vel: 0.1, k_ang_vel: 0.1, w_pos: 0.5, w_rot: 0.3, w_vel: 0.1, w_ang_vel: 0.1}
+  amp_obs_steps: 10              # numAMPObsSteps
+  phc_action_scale: 0.7          # _build_pd_action_offset_scale, 1-dof branch
+  rsi_noise_qpos: 0.0            # PHC resets exactly on the reference (stateInit Random)
+  rsi_noise_qvel: 0.0
+
+networks:                        # learning/im.yaml network (rl_games AMPBuilder, separate: True)
+  actor: [1024, 512]
+  critic: [1024, 512]
+  disc: [1024, 512]
+  activation: relu
+  sigma_init: -2.9               # fixed_sigma, sigma_init const -2.9, learn_sigma False
+
+ppo:                             # learning/im.yaml config
+  num_timesteps: 2000000000      # sample budget of the ImpedanceMimic recipe (rl/configs)
+  num_envs: 8192                 # world count of the configs in rl/configs (PHC: 3072); minibatch_size stays absolute
+  horizon_length: 32
+  minibatch_size: 16384
+  mini_epochs: 6
+  learning_rate: 2.0e-5          # lr_schedule constant
+  gamma: 0.99
+  tau: 0.95
+  e_clip: 0.2
+  critic_coef: 5
+  bounds_loss_coef: 10
+  entropy_coef: 0.0
+  grad_norm: 50.0                # truncate_grads
+  bootstrap_on_timeout: true
+  task_reward_w: 0.5
+  disc_reward_w: 0.5
+  disc_coef: 5
+  disc_logit_reg: 0.01
+  disc_grad_penalty: 5
+  disc_reward_scale: 2
+  disc_weight_decay: 0.0001
+  amp_batch_size: 512
+  amp_minibatch_size: 4096
+  amp_obs_demo_buffer_size: 200000
+  amp_replay_buffer_size: 200000
+  amp_replay_keep_prob: 0.01
+  # auto_pmcp_soft: PHC re-evaluates every motion each save_frequency = 2500 epochs of 3072 envs × 32 steps
+  # = 245,760,000 samples, with im_eval's termination distance 0.5 m.
+  pmcp_eval_interval: 245760000
+  pmcp_term_dist: 0.5
+  num_evals: 20
+  num_eval_envs: 2048
+  episode_length: 500

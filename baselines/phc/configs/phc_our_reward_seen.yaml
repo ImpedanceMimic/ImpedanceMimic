@@ -1,0 +1,50 @@
+# PHC with our reward, under implicit damping, seen benchmark.
+# Same controller keys as phc_seen.yaml, with PHC's task reward replaced by the ImpedanceMimic reward (phc_reward: ours
+# and the reward keys of rl/configs/impedancemimic_seen.yaml). This is the PHC row of the main-text controller
+# comparison.
+# Train with baselines/phc/train_phc_our_reward.py, score with baselines/phc/validate_phc.py.
+# Released checkpoints: checkpoints/existing_controllers/phc_our_reward/seen/seed<0-4>/
+split: allact_seen
+activities:
+- walk
+- stand
+- run
+- lateral
+- flexion
+- jump
+env:
+  phc_ctrl_repeat: 3
+  phc_pd_integrator: implicit_damping
+  phc_term_rule: any
+  power_coeff: 0.0
+  phc_reward: ours
+  rewards:
+    imitation_full: 1.0
+    grf_cop: 0.25
+    grf_shear: 0.25
+    ee: 0.15
+  rewards_schedule:
+    grf_cop: 0.5
+  alpha_pose_norm: 0.04
+  pose_amp_norm: true
+  pose_amp_floor: 0.05
+  pose_amp_cap: 0.141
+  alpha_vel: 0.02
+  root_lp_w: 0.15
+  alpha_root_lp: 30.0
+  root_lp_tau: 1.0
+  alpha_ee: 40.0
+  alpha_f: 2.0
+  alpha_f_per_activity:
+    walk: 4.0
+    stand: 4.0
+    run: 4.0
+    lateral: 4.0
+    flexion: 4.0
+    jump: 4.0
+  alpha_c: 5.0
+  alpha_shear: 5.0
+  cop_foot_frame: true
+  grf_rel: true
+  grf_rel_floor: 0.5
+  grf_gate_sim: true

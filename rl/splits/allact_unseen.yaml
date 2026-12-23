@@ -1,0 +1,175 @@
+# Unseen benchmark: held-out subjects, evaluated zero-shot.
+# 107 training subjects of 9 datasets (Fregly2012, Hamner2013, Han2023, Moore2015, Santos2017, Scherpereel2023, Tan2021,
+# Tan2022, Wang2023), activities walk, stand, run, lateral, flexion and jump. All of their clips are used for training.
+# Evaluation uses every clip of the 22 subjects listed under eval_subjects, none of whom is a training subject.
+# Clips whose name contains an exclude_clips entry are left out of training and evaluation.
+version: 1
+
+exclude_clips: [lift_weight, sit_to_stand]
+
+training:
+  Fregly2012:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      1GC: {}
+      2GC: {}
+      3GC: {}
+      4GC: {}
+      5GC: {}
+  Hamner2013:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject03: {}
+      subject04: {}
+      subject08: {}
+      subject10: {}
+      subject11: {}
+      subject17: {}
+      subject19: {}
+      subject20: {}
+  Han2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      s001: {}
+      s002: {}
+      s003: {}
+      s004: {}
+      s005: {}
+      s007: {}
+  Moore2015:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject5: {}
+      subject6: {}
+      subject7: {}
+      subject8: {}
+      subject9: {}
+      subject12: {}
+      subject13: {}
+      subject15: {}
+      subject16: {}
+      subject17: {}
+  Santos2017:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject0: {}
+      subject1: {}
+      subject2: {}
+      subject3: {}
+      subject4: {}
+      subject7: {}
+      subject9: {}
+      subject10: {}
+      subject11: {}
+      subject12: {}
+      subject13: {}
+      subject16: {}
+      subject18: {}
+      subject19: {}
+      subject20: {}
+      subject21: {}
+      subject22: {}
+      subject23: {}
+      subject24: {}
+      subject25: {}
+      subject26: {}
+      subject27: {}
+      subject28: {}
+      subject29: {}
+      subject30: {}
+      subject31: {}
+      subject32: {}
+      subject33: {}
+      subject35: {}
+      subject36: {}
+      subject38: {}
+      subject39: {}
+      subject40: {}
+      subject41: {}
+      subject42: {}
+      subject44: {}
+      subject45: {}
+      subject46: {}
+      subject47: {}
+      subject48: {}
+  Scherpereel2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      AB03: {}
+      AB05: {}
+      AB06: {}
+      AB07: {}
+      AB08: {}
+      AB10: {}
+      AB11: {}
+      AB12: {}
+      AB13: {}
+  Tan2021:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      s3: {}
+      s4: {}
+      s5: {}
+      s6: {}
+      s7: {}
+      s8: {}
+      s9: {}
+  Tan2022:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      '02': {}
+      '04': {}
+      '07': {}
+      08: {}
+      '10': {}
+      '11': {}
+      '12': {}
+      '13': {}
+      '14': {}
+      '15': {}
+      '17': {}
+      '18': {}
+      '19': {}
+      '20': {}
+  Wang2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      Subj04: {}
+      Subj05: {}
+      Subj06: {}
+      Subj07: {}
+      Subj08: {}
+      Subj09: {}
+      Subj10: {}
+      Subj11: {}
+
+eval_subjects:
+  Fregly2012:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [6GC]
+  Hamner2013:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [subject01, subject02]
+  Han2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [s006]
+  Moore2015:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [subject3, subject10]
+  Santos2017:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [subject5, subject6, subject8, subject14, subject15, subject17, subject34, subject37, subject43]
+  Scherpereel2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [AB01, AB09]
+  Tan2021:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [s1]
+  Tan2022:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: ['05', '06', 09]
+  Wang2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects: [Subj12]
+
+eval_activities: []

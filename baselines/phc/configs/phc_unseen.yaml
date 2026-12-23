@@ -1,0 +1,15 @@
+# PHC under implicit damping, unseen benchmark.
+# Overrides of _base.yaml: a 33 Hz policy (phc_ctrl_repeat: 3), implicit damping (phc_pd_integrator), the upstream
+# any-body training termination (phc_term_rule: any) and no power penalty (power_coeff: 0.0). The reward is PHC's own.
+# Train with baselines/phc/train_phc.py, score with baselines/phc/validate_phc.py.
+# Released checkpoints: checkpoints/existing_controllers_appendix/phc/unseen/seed<0-4>/
+#
+# The reason for power_coeff: 0.0 is given in phc_seen.yaml.
+split: allact_unseen
+activities: [walk, stand, run, lateral, flexion, jump]
+
+env:
+  phc_ctrl_repeat: 3
+  phc_pd_integrator: implicit_damping
+  phc_term_rule: any
+  power_coeff: 0.0

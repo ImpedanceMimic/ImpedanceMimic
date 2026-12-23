@@ -1,0 +1,4 @@
+# GaitDynamics, unseen benchmark.
+# Released checkpoints: checkpoints/action_spaces/gaitdynamics/unseen/seed<0-4>/
+split: allact_unseen
+activities: [walk, stand, run, lateral, flexion, jump]

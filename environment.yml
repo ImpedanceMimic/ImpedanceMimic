@@ -1,0 +1,27 @@
+# Training and evaluation environment.
+#   conda env create -f environment.yml && conda activate impedancemimic
+# The pinned versions are those of the environment used for the paper (CUDA 12.6).
+name: impedancemimic
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu126
+      - torch==2.6.0
+      - mujoco==3.11.0
+      - mujoco-warp==3.11.0        # https://github.com/google-deepmind/mujoco_warp
+      - warp-lang==1.16.0
+      - numpy==2.4.6
+      - h5py==3.16.0
+      - pyyaml==6.0.3
+      - wandb==0.28.2
+      - imageio==2.37.4
+      - imageio-ffmpeg==0.6.0
+      - pillow
+      - huggingface_hub            # `hf download` for the checkpoints and the evaluation set
+      - plotly==5.24.1             # HTML dashboards of rl/validation/validate.py
+      # signal processing and tables (unpinned)
+      - scipy
+      - pandas

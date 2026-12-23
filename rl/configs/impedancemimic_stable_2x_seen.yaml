@@ -1,0 +1,84 @@
+# ImpedanceMimic under stable PD, doubled gain priors, seen benchmark.
+# Same as impedancemimic_seen.yaml with the nominal kp and kd doubled, pd_integrator: stable_pd and gain_map: exp,
+# ImpedanceMimic's own action-to-gain map. Loads the released GRF estimator of the benchmark (grf_res_ckpt_src).
+# Train with baselines/action_variants/train_gainmap.py, which implements gain_map and pd_integrator.
+# Released checkpoints: checkpoints/existing_controllers/impedancemimic_stable_2x/seen/seed<0-4>/
+method: impedancemimic
+split: allact_seen
+activities:
+- walk
+- stand
+- run
+- lateral
+- flexion
+- jump
+fm_id: falisse8-v1
+env:
+  kp: {hip: 800.0, knee: 800.0, ankle: 600.0, subtalar: 200.0, lumbar: 1000.0}
+  kd: {hip: 80.0, knee: 80.0, ankle: 60.0, subtalar: 20.0, lumbar: 100.0}
+  grf_res_ckpt_src: checkpoints/grf_estimator/seen/grf_res.pt
+  gain_map: exp
+  pd_integrator: stable_pd
+  actuation: impedance
+  observations:
+  - proprio
+  - ref_lookahead
+  - contact_lookahead
+  - contact_sim
+  - ref_grf_res
+  grf_res_epochs: 8
+  grf_res_opts: {win: [-40, -25, -15, -10, -5, 0, 1, 5, 10, 15, 25, 40], ensemble: 3, mirror: true, smooth: 1, hidden: 1024, loss: huber, max_steps: 4000}
+  cflag_source: res
+  aux_obs: [ref_grf_la]
+  priv_obs: [ref_grf]
+  grf_lookahead_offsets: [1, 5, 25]
+  rewards:
+    imitation_full: 1.0
+    grf_cop: 0.25
+    grf_shear: 0.25
+    ee: 0.15
+  rewards_schedule:
+    grf_cop: 0.5
+  solref_tc: 0.04
+  gain_log_scale: 1.25
+  gain_log_scale_kd: 1.5
+  alpha_f: 2.0
+  alpha_f_per_activity:
+    walk: 4.0
+    stand: 4.0
+    run: 4.0
+    lateral: 4.0
+    flexion: 4.0
+    jump: 4.0
+  alpha_c: 5.0
+  alpha_shear: 5.0
+  cop_foot_frame: true
+  grf_gate_sim: true
+  alpha_vel: 0.02
+  pose_amp_norm: true
+  pose_amp_floor: 0.05
+  alpha_pose_norm: 0.04
+  contact_lookahead_offsets:
+  - 0
+  - 1
+  - 5
+  - 25
+  gain_tau_act: 0.05
+  inertia_scale_gains: true
+  action_scale: 0.5
+  cuda_graph: true
+  rsi_noise_qpos: 0.05
+  rsi_noise_qvel: 0.2
+  damp_ref_vel: true
+  pose_amp_cap: 0.141
+  alpha_ee: 40.0
+  grf_rel: true
+  grf_rel_floor: 0.5
+  root_lp_w: 0.15
+  alpha_root_lp: 30.0
+  root_lp_tau: 1.0
+ppo:
+  aux_w: 0.25
+  num_timesteps: 2000000000
+  discounting: 0.98
+  lr_final: 3.0e-06

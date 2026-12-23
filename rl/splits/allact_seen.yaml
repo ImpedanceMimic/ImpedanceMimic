@@ -1,0 +1,1998 @@
+# Seen benchmark: held-out clips of the training subjects.
+# 129 subjects of 9 datasets (Fregly2012, Hamner2013, Han2023, Moore2015, Santos2017, Scherpereel2023, Tan2021, Tan2022,
+# Wang2023), activities walk, stand, run, lateral, flexion and jump. The 22 evaluation subjects of allact_unseen.yaml
+# are among them.
+# Every subject trains on its clips minus the holdout_clips listed under it (round(0.2 x n_clips), drawn with seed 42).
+# Evaluation uses those 1,697 held-out clips.
+# Clips whose name contains an exclude_clips entry are left out of training and evaluation.
+version: 1
+
+exclude_clips: [lift_weight, sit_to_stand]
+
+training:
+  Fregly2012:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      1GC:
+        holdout_clips:
+          - Fregly2012_1GC_jw_mtgait_10_segment_0_clip_0000.h5
+          - Fregly2012_1GC_jw_mtgait_12_segment_0_clip_0000.h5
+          - Fregly2012_1GC_jw_tsgait_10_segment_0_clip_0000.h5
+      2GC:
+        holdout_clips:
+          - Fregly2012_2GC_DM_mtgait_5_segment_0_clip_0000.h5
+          - Fregly2012_2GC_DM_mtgait_6_segment_0_clip_0000.h5
+          - Fregly2012_2GC_DM_tsgait_2_segment_0_clip_0000.h5
+      3GC:
+        holdout_clips:
+          - Fregly2012_3GC_SC_bouncy_og8_segment_0_clip_0000.h5
+          - Fregly2012_3GC_SC_crouch_og1_segment_0_clip_0000.h5
+          - Fregly2012_3GC_SC_crouch_og6_segment_0_clip_0000.h5
+          - Fregly2012_3GC_SC_ngait_og9_segment_0_clip_0000.h5
+          - Fregly2012_3GC_SC_smooth_og2_segment_0_clip_0000.h5
+          - Fregly2012_3GC_SC_trunksway5_segment_0_clip_0000.h5
+      4GC:
+        holdout_clips:
+          - Fregly2012_4GC_jw_bouncy4_segment_0_clip_0000.h5
+          - Fregly2012_4GC_jw_bouncy5_segment_0_clip_0000.h5
+          - Fregly2012_4GC_jw_medthrust6_segment_0_clip_0000.h5
+          - Fregly2012_4GC_jw_mildcrouch4_segment_0_clip_0000.h5
+          - Fregly2012_4GC_jw_mildcrouch5_segment_0_clip_0000.h5
+          - Fregly2012_4GC_jw_ngait_og3_segment_0_clip_0000.h5
+      5GC:
+        holdout_clips:
+          - Fregly2012_5GC_PS_ngait_tmf_ss1HS_segment_0_clip_0000.h5
+      6GC:
+        holdout_clips:
+          - Fregly2012_6GC_DM_bouncy3_segment_0_clip_0000.h5
+          - Fregly2012_6GC_DM_crouch_og1_segment_0_clip_0000.h5
+          - Fregly2012_6GC_DM_crouch_og2_segment_0_clip_0000.h5
+          - Fregly2012_6GC_DM_ngait_og4_segment_0_clip_0000.h5
+  Hamner2013:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject01:
+        holdout_clips:
+          - Hamner2013_subject01_run200_segment_0_clip_0000.h5
+      subject02:
+        holdout_clips:
+          - Hamner2013_subject02_run400_segment_0_clip_0000.h5
+      subject03:
+        holdout_clips:
+          - Hamner2013_subject03_run300_segment_0_clip_0000.h5
+      subject04:
+        holdout_clips:
+          - Hamner2013_subject04_run500_segment_0_clip_0000.h5
+      subject08:
+        holdout_clips:
+          - Hamner2013_subject08_run300_segment_0_clip_0000.h5
+      subject10:
+        holdout_clips:
+          - Hamner2013_subject10_run300_segment_0_clip_0000.h5
+      subject11:
+        holdout_clips:
+          - Hamner2013_subject11_run400_segment_0_clip_0000.h5
+      subject17:
+        holdout_clips:
+          - Hamner2013_subject17_run200_segment_0_clip_0000.h5
+      subject19:
+        holdout_clips:
+          - Hamner2013_subject19_run300_segment_0_clip_0000.h5
+      subject20:
+        holdout_clips:
+          - Hamner2013_subject20_run400_segment_0_clip_0000.h5
+  Han2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      s001:
+        holdout_clips:
+          - Han2023_s001_20220513_walk_2_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_tennisserve_1_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_tennisserve_3_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_tree_1_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_soccerkick_1_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_chair_3_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_worrier1_2_segment_0_clip_0000.h5
+          - Han2023_s001_20220513_worrier1_4_segment_0_clip_0000.h5
+      s002:
+        holdout_clips:
+          - Han2023_s002_20220520_idling_6_segment_0_clip_0001.h5
+          - Han2023_s002_20220520_treearms_1_segment_0_clip_0000.h5
+          - Han2023_s002_20220520_worrier1_2_segment_0_clip_0000.h5
+          - Han2023_s002_20220520_worrier2_4_segment_0_clip_0000.h5
+      s003:
+        holdout_clips:
+          - Han2023_s003_20220523_walk_4_segment_0_clip_0000.h5
+          - Han2023_s003_20220523_chair_1_segment_0_clip_0000.h5
+          - Han2023_s003_20220523_worrier1_1_segment_0_clip_0000.h5
+          - Han2023_s003_20220523_worrier2_4_segment_0_clip_0000.h5
+      s004:
+        holdout_clips:
+          - Han2023_s004_20220524_treearms_3_segment_0_clip_0000.h5
+          - Han2023_s004_20220524_chair_4_segment_0_clip_0000.h5
+          - Han2023_s004_20220524_worrier2_3_segment_0_clip_0000.h5
+      s005:
+        holdout_clips:
+          - Han2023_s005_20220610_walk_2_segment_0_clip_0000.h5
+          - Han2023_s005_20220610_idling_2_segment_0_clip_0000.h5
+          - Han2023_s005_20220610_idling_3_segment_0_clip_0000.h5
+          - Han2023_s005_20220610_worrier1_2_segment_0_clip_0001.h5
+          - Han2023_s005_20220610_worrier2_2_segment_0_clip_0000.h5
+      s006:
+        holdout_clips:
+          - Han2023_s006_20220614_walk_3_segment_0_clip_0000.h5
+          - Han2023_s006_20220614_lambadadance_1_segment_0_clip_0000.h5
+          - Han2023_s006_20220614_soccerkick_4_segment_0_clip_0000.h5
+          - Han2023_s006_20220614_chair_2_segment_0_clip_0000.h5
+          - Han2023_s006_20220614_chair_3_segment_0_clip_0000.h5
+      s007:
+        holdout_clips:
+          - Han2023_s007_20220705_tree_1_segment_0_clip_0000.h5
+          - Han2023_s007_20220705_worrier1_1_segment_0_clip_0000.h5
+  Moore2015:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject3:
+        holdout_clips:
+          - Moore2015_subject3_T047_segment_0_clip_0000.h5
+          - Moore2015_subject3_T047_segment_0_clip_0001.h5
+          - Moore2015_subject3_T047_segment_0_clip_0002.h5
+          - Moore2015_subject3_T047_segment_0_clip_0004.h5
+          - Moore2015_subject3_T047_segment_0_clip_0014.h5
+          - Moore2015_subject3_T047_segment_0_clip_0017.h5
+          - Moore2015_subject3_T047_segment_0_clip_0021.h5
+          - Moore2015_subject3_T047_segment_0_clip_0034.h5
+          - Moore2015_subject3_T047_segment_0_clip_0042.h5
+          - Moore2015_subject3_T047_segment_0_clip_0055.h5
+          - Moore2015_subject3_T047_segment_0_clip_0058.h5
+          - Moore2015_subject3_T047_segment_0_clip_0059.h5
+          - Moore2015_subject3_T047_segment_0_clip_0061.h5
+          - Moore2015_subject3_T048_segment_0_clip_0001.h5
+          - Moore2015_subject3_T048_segment_0_clip_0006.h5
+          - Moore2015_subject3_T048_segment_0_clip_0007.h5
+          - Moore2015_subject3_T048_segment_0_clip_0008.h5
+          - Moore2015_subject3_T048_segment_0_clip_0026.h5
+          - Moore2015_subject3_T048_segment_0_clip_0027.h5
+          - Moore2015_subject3_T048_segment_0_clip_0037.h5
+          - Moore2015_subject3_T048_segment_0_clip_0041.h5
+          - Moore2015_subject3_T048_segment_1_clip_0002.h5
+          - Moore2015_subject3_T048_segment_1_clip_0005.h5
+          - Moore2015_subject3_T048_segment_1_clip_0008.h5
+          - Moore2015_subject3_T048_segment_1_clip_0009.h5
+          - Moore2015_subject3_T048_segment_1_clip_0010.h5
+          - Moore2015_subject3_T048_stand_segment_0_clip_0001.h5
+      subject5:
+        holdout_clips:
+          - Moore2015_subject5_T031_segment_0_clip_0002.h5
+          - Moore2015_subject5_T031_segment_0_clip_0010.h5
+          - Moore2015_subject5_T031_segment_0_clip_0018.h5
+          - Moore2015_subject5_T031_segment_0_clip_0020.h5
+          - Moore2015_subject5_T031_segment_0_clip_0025.h5
+          - Moore2015_subject5_T031_segment_0_clip_0030.h5
+          - Moore2015_subject5_T031_segment_0_clip_0033.h5
+          - Moore2015_subject5_T031_segment_0_clip_0052.h5
+          - Moore2015_subject5_T031_segment_0_clip_0054.h5
+          - Moore2015_subject5_T031_segment_1_clip_0002.h5
+          - Moore2015_subject5_T031_segment_1_clip_0003.h5
+          - Moore2015_subject5_T032_segment_0_clip_0001.h5
+          - Moore2015_subject5_T032_segment_0_clip_0004.h5
+          - Moore2015_subject5_T032_segment_0_clip_0005.h5
+          - Moore2015_subject5_T032_segment_0_clip_0014.h5
+          - Moore2015_subject5_T032_segment_0_clip_0018.h5
+          - Moore2015_subject5_T032_segment_0_clip_0039.h5
+          - Moore2015_subject5_T032_segment_0_clip_0041.h5
+          - Moore2015_subject5_T032_segment_0_clip_0045.h5
+          - Moore2015_subject5_T032_segment_0_clip_0055.h5
+          - Moore2015_subject5_T033_segment_0_clip_0005.h5
+          - Moore2015_subject5_T033_segment_0_clip_0009.h5
+          - Moore2015_subject5_T033_segment_0_clip_0013.h5
+          - Moore2015_subject5_T033_segment_0_clip_0020.h5
+          - Moore2015_subject5_T033_segment_0_clip_0021.h5
+          - Moore2015_subject5_T033_segment_0_clip_0024.h5
+          - Moore2015_subject5_T033_segment_0_clip_0025.h5
+          - Moore2015_subject5_T033_segment_0_clip_0028.h5
+          - Moore2015_subject5_T033_segment_0_clip_0034.h5
+          - Moore2015_subject5_T033_segment_0_clip_0035.h5
+          - Moore2015_subject5_T033_segment_0_clip_0037.h5
+          - Moore2015_subject5_T033_segment_0_clip_0039.h5
+          - Moore2015_subject5_T033_segment_0_clip_0041.h5
+          - Moore2015_subject5_T033_segment_0_clip_0043.h5
+          - Moore2015_subject5_T033_segment_0_clip_0044.h5
+          - Moore2015_subject5_T033_segment_0_clip_0046.h5
+          - Moore2015_subject5_T033_segment_0_clip_0048.h5
+          - Moore2015_subject5_T032_stand_segment_0_clip_0000.h5
+      subject6:
+        holdout_clips:
+          - Moore2015_subject6_T041_segment_0_clip_0001.h5
+          - Moore2015_subject6_T041_segment_0_clip_0008.h5
+          - Moore2015_subject6_T041_segment_0_clip_0013.h5
+          - Moore2015_subject6_T041_segment_0_clip_0017.h5
+          - Moore2015_subject6_T041_segment_0_clip_0020.h5
+          - Moore2015_subject6_T041_segment_0_clip_0031.h5
+          - Moore2015_subject6_T041_segment_0_clip_0033.h5
+          - Moore2015_subject6_T041_segment_0_clip_0036.h5
+          - Moore2015_subject6_T041_segment_0_clip_0038.h5
+          - Moore2015_subject6_T041_segment_0_clip_0047.h5
+          - Moore2015_subject6_T041_segment_0_clip_0056.h5
+          - Moore2015_subject6_T042_segment_0_clip_0006.h5
+          - Moore2015_subject6_T042_segment_0_clip_0008.h5
+          - Moore2015_subject6_T042_segment_0_clip_0009.h5
+          - Moore2015_subject6_T042_segment_0_clip_0017.h5
+          - Moore2015_subject6_T042_segment_0_clip_0022.h5
+          - Moore2015_subject6_T042_segment_0_clip_0023.h5
+          - Moore2015_subject6_T042_segment_0_clip_0024.h5
+          - Moore2015_subject6_T042_segment_0_clip_0029.h5
+          - Moore2015_subject6_T042_segment_0_clip_0042.h5
+          - Moore2015_subject6_T042_segment_0_clip_0045.h5
+          - Moore2015_subject6_T042_segment_0_clip_0049.h5
+          - Moore2015_subject6_T042_segment_0_clip_0051.h5
+          - Moore2015_subject6_T042_segment_0_clip_0060.h5
+          - Moore2015_subject6_T041_stand_segment_0_clip_0000.h5
+      subject7:
+        holdout_clips:
+          - Moore2015_subject7_T016_segment_0_clip_0000.h5
+          - Moore2015_subject7_T016_segment_0_clip_0002.h5
+          - Moore2015_subject7_T016_segment_0_clip_0009.h5
+          - Moore2015_subject7_T016_segment_0_clip_0011.h5
+          - Moore2015_subject7_T016_segment_0_clip_0013.h5
+          - Moore2015_subject7_T016_segment_0_clip_0019.h5
+          - Moore2015_subject7_T016_segment_0_clip_0023.h5
+          - Moore2015_subject7_T016_segment_0_clip_0027.h5
+          - Moore2015_subject7_T016_segment_0_clip_0028.h5
+          - Moore2015_subject7_T016_segment_0_clip_0033.h5
+          - Moore2015_subject7_T016_segment_0_clip_0038.h5
+          - Moore2015_subject7_T016_segment_0_clip_0039.h5
+          - Moore2015_subject7_T016_segment_0_clip_0041.h5
+          - Moore2015_subject7_T016_segment_0_clip_0052.h5
+          - Moore2015_subject7_T016_segment_0_clip_0053.h5
+          - Moore2015_subject7_T017_segment_0_clip_0002.h5
+          - Moore2015_subject7_T017_segment_0_clip_0005.h5
+          - Moore2015_subject7_T017_segment_0_clip_0007.h5
+          - Moore2015_subject7_T017_segment_0_clip_0008.h5
+          - Moore2015_subject7_T017_segment_0_clip_0010.h5
+          - Moore2015_subject7_T017_segment_0_clip_0023.h5
+          - Moore2015_subject7_T017_segment_0_clip_0025.h5
+          - Moore2015_subject7_T017_segment_0_clip_0032.h5
+          - Moore2015_subject7_T017_segment_0_clip_0046.h5
+          - Moore2015_subject7_T017_segment_0_clip_0047.h5
+          - Moore2015_subject7_T017_segment_0_clip_0051.h5
+          - Moore2015_subject7_T018_segment_0_clip_0001.h5
+          - Moore2015_subject7_T018_segment_0_clip_0005.h5
+          - Moore2015_subject7_T018_segment_0_clip_0015.h5
+          - Moore2015_subject7_T018_segment_0_clip_0017.h5
+          - Moore2015_subject7_T018_segment_0_clip_0019.h5
+          - Moore2015_subject7_T018_segment_0_clip_0030.h5
+          - Moore2015_subject7_T018_segment_0_clip_0038.h5
+          - Moore2015_subject7_T018_segment_0_clip_0049.h5
+          - Moore2015_subject7_T018_segment_0_clip_0050.h5
+          - Moore2015_subject7_T018_segment_0_clip_0051.h5
+          - Moore2015_subject7_T018_segment_0_clip_0059.h5
+          - Moore2015_subject7_T018_stand_segment_0_clip_0000.h5
+      subject8:
+        holdout_clips:
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0008.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0011.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0017.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0018.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0024.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0028.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0029.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0030.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0035.h5
+          - Moore2015_subject8_T019_part_1_segment_0_clip_0043.h5
+          - Moore2015_subject8_T020_segment_0_clip_0000.h5
+          - Moore2015_subject8_T020_segment_0_clip_0019.h5
+          - Moore2015_subject8_T020_segment_0_clip_0026.h5
+          - Moore2015_subject8_T020_segment_0_clip_0027.h5
+          - Moore2015_subject8_T020_segment_0_clip_0033.h5
+          - Moore2015_subject8_T020_segment_0_clip_0035.h5
+          - Moore2015_subject8_T020_segment_0_clip_0041.h5
+          - Moore2015_subject8_T020_segment_0_clip_0043.h5
+          - Moore2015_subject8_T020_segment_0_clip_0047.h5
+          - Moore2015_subject8_T020_segment_0_clip_0050.h5
+          - Moore2015_subject8_T020_segment_0_clip_0051.h5
+          - Moore2015_subject8_T020_segment_0_clip_0058.h5
+          - Moore2015_subject8_T020_segment_0_clip_0059.h5
+          - Moore2015_subject8_T020_segment_0_clip_0061.h5
+          - Moore2015_subject8_T021_part_0_segment_0_clip_0001.h5
+          - Moore2015_subject8_T021_part_3_segment_0_clip_0001.h5
+          - Moore2015_subject8_T021_part_5_segment_0_clip_0000.h5
+          - Moore2015_subject8_T019_part_0_stand_segment_0_clip_0001.h5
+      subject9:
+        holdout_clips:
+          - Moore2015_subject9_T025_part_0_segment_0_clip_0003.h5
+          - Moore2015_subject9_T025_part_2_segment_0_clip_0000.h5
+          - Moore2015_subject9_T025_part_3_segment_0_clip_0001.h5
+          - Moore2015_subject9_T026_segment_0_clip_0010.h5
+          - Moore2015_subject9_T026_segment_0_clip_0011.h5
+          - Moore2015_subject9_T026_segment_0_clip_0013.h5
+          - Moore2015_subject9_T026_segment_0_clip_0014.h5
+          - Moore2015_subject9_T026_segment_0_clip_0015.h5
+          - Moore2015_subject9_T026_segment_0_clip_0025.h5
+          - Moore2015_subject9_T026_segment_0_clip_0026.h5
+          - Moore2015_subject9_T026_segment_0_clip_0030.h5
+          - Moore2015_subject9_T026_segment_0_clip_0031.h5
+          - Moore2015_subject9_T026_segment_0_clip_0044.h5
+          - Moore2015_subject9_T026_segment_0_clip_0046.h5
+          - Moore2015_subject9_T026_segment_0_clip_0049.h5
+          - Moore2015_subject9_T026_segment_0_clip_0054.h5
+          - Moore2015_subject9_T027_segment_0_clip_0008.h5
+          - Moore2015_subject9_T027_segment_0_clip_0009.h5
+          - Moore2015_subject9_T027_segment_0_clip_0021.h5
+          - Moore2015_subject9_T027_segment_0_clip_0025.h5
+          - Moore2015_subject9_T027_segment_0_clip_0028.h5
+          - Moore2015_subject9_T027_segment_0_clip_0029.h5
+          - Moore2015_subject9_T027_segment_0_clip_0033.h5
+          - Moore2015_subject9_T027_segment_0_clip_0035.h5
+          - Moore2015_subject9_T027_segment_0_clip_0041.h5
+          - Moore2015_subject9_T027_segment_0_clip_0048.h5
+          - Moore2015_subject9_T027_segment_0_clip_0057.h5
+          - Moore2015_subject9_T027_segment_0_clip_0061.h5
+          - Moore2015_subject9_T026_stand_segment_0_clip_0001.h5
+      subject10:
+        holdout_clips:
+          - Moore2015_subject10_T061_segment_0_clip_0008.h5
+          - Moore2015_subject10_T061_segment_0_clip_0014.h5
+          - Moore2015_subject10_T061_segment_0_clip_0016.h5
+          - Moore2015_subject10_T061_segment_0_clip_0018.h5
+          - Moore2015_subject10_T061_segment_0_clip_0020.h5
+          - Moore2015_subject10_T061_segment_0_clip_0025.h5
+          - Moore2015_subject10_T061_segment_0_clip_0041.h5
+          - Moore2015_subject10_T061_segment_0_clip_0043.h5
+          - Moore2015_subject10_T061_segment_0_clip_0053.h5
+          - Moore2015_subject10_T061_segment_0_clip_0054.h5
+          - Moore2015_subject10_T061_segment_0_clip_0056.h5
+          - Moore2015_subject10_T061_segment_0_clip_0058.h5
+          - Moore2015_subject10_T061_segment_0_clip_0059.h5
+          - Moore2015_subject10_T062_segment_0_clip_0000.h5
+          - Moore2015_subject10_T062_segment_0_clip_0006.h5
+          - Moore2015_subject10_T062_segment_0_clip_0007.h5
+          - Moore2015_subject10_T062_segment_0_clip_0009.h5
+          - Moore2015_subject10_T062_segment_0_clip_0018.h5
+          - Moore2015_subject10_T062_segment_0_clip_0021.h5
+          - Moore2015_subject10_T062_segment_0_clip_0028.h5
+          - Moore2015_subject10_T062_segment_0_clip_0031.h5
+          - Moore2015_subject10_T062_segment_0_clip_0032.h5
+          - Moore2015_subject10_T062_segment_0_clip_0035.h5
+          - Moore2015_subject10_T062_segment_0_clip_0040.h5
+          - Moore2015_subject10_T062_segment_0_clip_0054.h5
+          - Moore2015_subject10_T062_segment_0_clip_0056.h5
+          - Moore2015_subject10_T063_segment_0_clip_0012.h5
+          - Moore2015_subject10_T063_segment_0_clip_0018.h5
+          - Moore2015_subject10_T063_segment_0_clip_0021.h5
+          - Moore2015_subject10_T063_segment_0_clip_0031.h5
+          - Moore2015_subject10_T063_segment_0_clip_0038.h5
+          - Moore2015_subject10_T063_segment_0_clip_0041.h5
+          - Moore2015_subject10_T063_segment_0_clip_0047.h5
+          - Moore2015_subject10_T063_segment_0_clip_0048.h5
+          - Moore2015_subject10_T063_segment_0_clip_0053.h5
+          - Moore2015_subject10_T063_segment_0_clip_0055.h5
+          - Moore2015_subject10_T063_segment_0_clip_0058.h5
+          - Moore2015_subject10_T063_stand_segment_0_clip_0001.h5
+      subject12:
+        holdout_clips:
+          - Moore2015_subject12_T049_part_0_segment_0_clip_0012.h5
+          - Moore2015_subject12_T049_part_1_segment_0_clip_0003.h5
+          - Moore2015_subject12_T049_part_2_segment_0_clip_0004.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0003.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0010.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0011.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0014.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0015.h5
+          - Moore2015_subject12_T049_part_3_segment_0_clip_0029.h5
+          - Moore2015_subject12_T050_segment_0_clip_0000.h5
+          - Moore2015_subject12_T050_segment_0_clip_0007.h5
+          - Moore2015_subject12_T050_segment_0_clip_0008.h5
+          - Moore2015_subject12_T050_segment_0_clip_0011.h5
+          - Moore2015_subject12_T050_segment_0_clip_0024.h5
+          - Moore2015_subject12_T050_segment_0_clip_0036.h5
+          - Moore2015_subject12_T050_segment_0_clip_0041.h5
+          - Moore2015_subject12_T050_segment_0_clip_0042.h5
+          - Moore2015_subject12_T050_segment_0_clip_0045.h5
+          - Moore2015_subject12_T050_segment_0_clip_0046.h5
+          - Moore2015_subject12_T050_segment_0_clip_0052.h5
+          - Moore2015_subject12_T050_segment_0_clip_0053.h5
+          - Moore2015_subject12_T050_segment_0_clip_0061.h5
+          - Moore2015_subject12_T051_segment_0_clip_0001.h5
+          - Moore2015_subject12_T051_segment_0_clip_0008.h5
+          - Moore2015_subject12_T051_segment_0_clip_0009.h5
+          - Moore2015_subject12_T051_segment_0_clip_0012.h5
+          - Moore2015_subject12_T051_segment_0_clip_0017.h5
+          - Moore2015_subject12_T051_segment_0_clip_0019.h5
+          - Moore2015_subject12_T051_segment_0_clip_0023.h5
+          - Moore2015_subject12_T051_segment_0_clip_0025.h5
+          - Moore2015_subject12_T051_segment_0_clip_0031.h5
+          - Moore2015_subject12_T051_segment_0_clip_0046.h5
+          - Moore2015_subject12_T051_segment_0_clip_0049.h5
+          - Moore2015_subject12_T051_segment_0_clip_0051.h5
+          - Moore2015_subject12_T051_segment_0_clip_0052.h5
+          - Moore2015_subject12_T051_segment_0_clip_0055.h5
+          - Moore2015_subject12_T049_part_0_stand_segment_0_clip_0000.h5
+      subject13:
+        holdout_clips:
+          - Moore2015_subject13_T055_segment_0_clip_0000.h5
+          - Moore2015_subject13_T055_segment_0_clip_0004.h5
+          - Moore2015_subject13_T055_segment_0_clip_0027.h5
+          - Moore2015_subject13_T055_segment_0_clip_0028.h5
+          - Moore2015_subject13_T055_segment_0_clip_0029.h5
+          - Moore2015_subject13_T055_segment_0_clip_0039.h5
+          - Moore2015_subject13_T055_segment_0_clip_0040.h5
+          - Moore2015_subject13_T055_segment_0_clip_0041.h5
+          - Moore2015_subject13_T055_segment_0_clip_0045.h5
+          - Moore2015_subject13_T055_segment_0_clip_0050.h5
+          - Moore2015_subject13_T056_segment_0_clip_0005.h5
+          - Moore2015_subject13_T056_segment_0_clip_0006.h5
+          - Moore2015_subject13_T056_segment_0_clip_0013.h5
+          - Moore2015_subject13_T056_segment_0_clip_0014.h5
+          - Moore2015_subject13_T056_segment_0_clip_0020.h5
+          - Moore2015_subject13_T056_segment_0_clip_0025.h5
+          - Moore2015_subject13_T056_segment_0_clip_0030.h5
+          - Moore2015_subject13_T056_segment_0_clip_0033.h5
+          - Moore2015_subject13_T056_segment_0_clip_0049.h5
+          - Moore2015_subject13_T056_segment_1_clip_0002.h5
+          - Moore2015_subject13_T057_segment_0_clip_0001.h5
+          - Moore2015_subject13_T057_segment_1_clip_0002.h5
+          - Moore2015_subject13_T057_segment_1_clip_0003.h5
+          - Moore2015_subject13_T057_segment_1_clip_0009.h5
+          - Moore2015_subject13_T057_segment_1_clip_0011.h5
+          - Moore2015_subject13_T057_segment_1_clip_0012.h5
+          - Moore2015_subject13_T057_segment_4_clip_0004.h5
+          - Moore2015_subject13_T057_segment_4_clip_0006.h5
+          - Moore2015_subject13_T057_segment_4_clip_0011.h5
+          - Moore2015_subject13_T057_segment_5_clip_0002.h5
+          - Moore2015_subject13_T057_segment_5_clip_0003.h5
+          - Moore2015_subject13_T057_segment_5_clip_0007.h5
+          - Moore2015_subject13_T057_segment_6_clip_0001.h5
+          - Moore2015_subject13_T057_segment_6_clip_0003.h5
+          - Moore2015_subject13_T057_segment_6_clip_0006.h5
+          - Moore2015_subject13_T057_segment_6_clip_0013.h5
+          - Moore2015_subject13_T057_segment_6_clip_0014.h5
+          - Moore2015_subject13_T056_stand_segment_0_clip_0000.h5
+      subject15:
+        holdout_clips:
+          - Moore2015_subject15_T067_segment_0_clip_0005.h5
+          - Moore2015_subject15_T067_segment_0_clip_0014.h5
+          - Moore2015_subject15_T067_segment_0_clip_0016.h5
+          - Moore2015_subject15_T067_segment_0_clip_0017.h5
+          - Moore2015_subject15_T067_segment_0_clip_0020.h5
+          - Moore2015_subject15_T067_segment_0_clip_0021.h5
+          - Moore2015_subject15_T067_segment_0_clip_0030.h5
+          - Moore2015_subject15_T067_segment_0_clip_0032.h5
+          - Moore2015_subject15_T067_segment_0_clip_0042.h5
+          - Moore2015_subject15_T067_segment_0_clip_0051.h5
+          - Moore2015_subject15_T067_segment_0_clip_0054.h5
+          - Moore2015_subject15_T067_segment_0_clip_0056.h5
+          - Moore2015_subject15_T067_segment_0_clip_0057.h5
+          - Moore2015_subject15_T067_segment_0_clip_0058.h5
+          - Moore2015_subject15_T068_segment_0_clip_0000.h5
+          - Moore2015_subject15_T068_segment_0_clip_0002.h5
+          - Moore2015_subject15_T068_segment_0_clip_0006.h5
+          - Moore2015_subject15_T068_segment_0_clip_0018.h5
+          - Moore2015_subject15_T068_segment_0_clip_0025.h5
+          - Moore2015_subject15_T068_segment_0_clip_0034.h5
+          - Moore2015_subject15_T068_segment_0_clip_0041.h5
+          - Moore2015_subject15_T068_segment_0_clip_0047.h5
+          - Moore2015_subject15_T068_segment_0_clip_0051.h5
+          - Moore2015_subject15_T068_segment_0_clip_0054.h5
+          - Moore2015_subject15_T069_segment_0_clip_0000.h5
+          - Moore2015_subject15_T069_segment_0_clip_0003.h5
+          - Moore2015_subject15_T069_segment_0_clip_0011.h5
+          - Moore2015_subject15_T069_segment_0_clip_0014.h5
+          - Moore2015_subject15_T069_segment_0_clip_0015.h5
+          - Moore2015_subject15_T069_segment_0_clip_0017.h5
+          - Moore2015_subject15_T069_segment_0_clip_0019.h5
+          - Moore2015_subject15_T069_segment_0_clip_0020.h5
+          - Moore2015_subject15_T069_segment_0_clip_0024.h5
+          - Moore2015_subject15_T069_segment_0_clip_0034.h5
+          - Moore2015_subject15_T069_segment_0_clip_0047.h5
+          - Moore2015_subject15_T069_segment_0_clip_0052.h5
+          - Moore2015_subject15_T069_segment_0_clip_0061.h5
+          - Moore2015_subject15_T067_stand_segment_0_clip_0000.h5
+      subject16:
+        holdout_clips:
+          - Moore2015_subject16_T076_part_0_segment_0_clip_0008.h5
+          - Moore2015_subject16_T076_part_0_segment_0_clip_0013.h5
+          - Moore2015_subject16_T076_part_0_segment_0_clip_0015.h5
+          - Moore2015_subject16_T076_part_0_segment_0_clip_0017.h5
+          - Moore2015_subject16_T076_part_0_segment_0_clip_0018.h5
+          - Moore2015_subject16_T076_part_1_segment_0_clip_0001.h5
+          - Moore2015_subject16_T076_part_1_segment_0_clip_0002.h5
+          - Moore2015_subject16_T076_part_1_segment_0_clip_0004.h5
+          - Moore2015_subject16_T076_part_1_segment_0_clip_0010.h5
+          - Moore2015_subject16_T076_part_2_segment_1_clip_0000.h5
+          - Moore2015_subject16_T077_segment_0_clip_0000.h5
+          - Moore2015_subject16_T077_segment_0_clip_0004.h5
+          - Moore2015_subject16_T077_segment_0_clip_0006.h5
+          - Moore2015_subject16_T077_segment_0_clip_0008.h5
+          - Moore2015_subject16_T077_segment_0_clip_0009.h5
+          - Moore2015_subject16_T077_segment_0_clip_0017.h5
+          - Moore2015_subject16_T077_segment_1_clip_0009.h5
+          - Moore2015_subject16_T077_segment_1_clip_0011.h5
+          - Moore2015_subject16_T077_segment_1_clip_0015.h5
+          - Moore2015_subject16_T077_segment_1_clip_0028.h5
+          - Moore2015_subject16_T077_segment_2_clip_0000.h5
+          - Moore2015_subject16_T077_segment_2_clip_0001.h5
+          - Moore2015_subject16_T077_segment_2_clip_0004.h5
+          - Moore2015_subject16_T077_segment_2_clip_0006.h5
+          - Moore2015_subject16_T078_segment_1_clip_0001.h5
+          - Moore2015_subject16_T078_segment_1_clip_0003.h5
+          - Moore2015_subject16_T078_segment_2_clip_0000.h5
+          - Moore2015_subject16_T078_segment_2_clip_0007.h5
+          - Moore2015_subject16_T078_segment_3_clip_0005.h5
+          - Moore2015_subject16_T078_segment_4_clip_0004.h5
+          - Moore2015_subject16_T078_segment_4_clip_0005.h5
+          - Moore2015_subject16_T078_segment_5_clip_0000.h5
+          - Moore2015_subject16_T078_segment_6_clip_0003.h5
+          - Moore2015_subject16_T078_segment_6_clip_0004.h5
+          - Moore2015_subject16_T078_segment_8_clip_0005.h5
+          - Moore2015_subject16_T078_segment_8_clip_0007.h5
+          - Moore2015_subject16_T076_part_0_stand_segment_0_clip_0001.h5
+      subject17:
+        holdout_clips:
+          - Moore2015_subject17_T073_part_0_segment_0_clip_0000.h5
+          - Moore2015_subject17_T073_part_0_segment_0_clip_0003.h5
+          - Moore2015_subject17_T073_part_0_segment_0_clip_0012.h5
+          - Moore2015_subject17_T073_part_1_segment_0_clip_0002.h5
+          - Moore2015_subject17_T073_part_1_segment_0_clip_0006.h5
+          - Moore2015_subject17_T073_part_1_segment_0_clip_0010.h5
+          - Moore2015_subject17_T073_part_1_segment_0_clip_0012.h5
+          - Moore2015_subject17_T073_part_2_segment_0_clip_0005.h5
+          - Moore2015_subject17_T073_part_2_segment_0_clip_0012.h5
+          - Moore2015_subject17_T073_part_3_segment_0_clip_0001.h5
+          - Moore2015_subject17_T074_segment_0_clip_0001.h5
+          - Moore2015_subject17_T074_segment_0_clip_0007.h5
+          - Moore2015_subject17_T074_segment_0_clip_0013.h5
+          - Moore2015_subject17_T074_segment_0_clip_0016.h5
+          - Moore2015_subject17_T074_segment_0_clip_0020.h5
+          - Moore2015_subject17_T074_segment_0_clip_0024.h5
+          - Moore2015_subject17_T074_segment_0_clip_0026.h5
+          - Moore2015_subject17_T074_segment_0_clip_0050.h5
+          - Moore2015_subject17_T074_segment_0_clip_0052.h5
+          - Moore2015_subject17_T074_segment_0_clip_0055.h5
+          - Moore2015_subject17_T074_segment_0_clip_0057.h5
+          - Moore2015_subject17_T074_segment_0_clip_0061.h5
+          - Moore2015_subject17_T075_segment_0_clip_0004.h5
+          - Moore2015_subject17_T075_segment_0_clip_0005.h5
+          - Moore2015_subject17_T075_segment_0_clip_0007.h5
+          - Moore2015_subject17_T075_segment_0_clip_0009.h5
+          - Moore2015_subject17_T075_segment_0_clip_0014.h5
+          - Moore2015_subject17_T075_segment_0_clip_0015.h5
+          - Moore2015_subject17_T075_segment_0_clip_0028.h5
+          - Moore2015_subject17_T075_segment_0_clip_0029.h5
+          - Moore2015_subject17_T075_segment_0_clip_0031.h5
+          - Moore2015_subject17_T075_segment_0_clip_0041.h5
+          - Moore2015_subject17_T075_segment_0_clip_0043.h5
+          - Moore2015_subject17_T075_segment_0_clip_0057.h5
+          - Moore2015_subject17_T073_part_0_stand_segment_0_clip_0001.h5
+  Santos2017:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      subject0:
+        holdout_clips:
+          - Santos2017_subject0_PDS01CR1_segment_0_clip_0004.h5
+          - Santos2017_subject0_PDS01CR3_segment_0_clip_0004.h5
+          - Santos2017_subject0_PDS01CR3_segment_0_clip_0005.h5
+          - Santos2017_subject0_PDS01OR1_segment_0_clip_0002.h5
+          - Santos2017_subject0_PDS01OR1_segment_0_clip_0003.h5
+          - Santos2017_subject0_PDS01OR1_segment_0_clip_0004.h5
+          - Santos2017_subject0_PDS01OR3_segment_0_clip_0004.h5
+      subject1:
+        holdout_clips:
+          - Santos2017_subject1_PDS02CR1_segment_0_clip_0001.h5
+          - Santos2017_subject1_PDS02CR2_segment_0_clip_0001.h5
+          - Santos2017_subject1_PDS02CR2_segment_0_clip_0002.h5
+          - Santos2017_subject1_PDS02OR1_segment_0_clip_0003.h5
+          - Santos2017_subject1_PDS02OR2_segment_0_clip_0001.h5
+          - Santos2017_subject1_PDS02OR2_segment_0_clip_0004.h5
+          - Santos2017_subject1_PDS02OR3_segment_0_clip_0004.h5
+      subject2:
+        holdout_clips:
+          - Santos2017_subject2_PDS03CR1_segment_0_clip_0001.h5
+          - Santos2017_subject2_PDS03CR1_segment_0_clip_0002.h5
+          - Santos2017_subject2_PDS03CR2_segment_0_clip_0003.h5
+          - Santos2017_subject2_PDS03CR3_segment_0_clip_0003.h5
+          - Santos2017_subject2_PDS03OR1_segment_0_clip_0001.h5
+          - Santos2017_subject2_PDS03OR2_segment_0_clip_0003.h5
+          - Santos2017_subject2_PDS03OR3_segment_0_clip_0000.h5
+      subject3:
+        holdout_clips:
+          - Santos2017_subject3_PDS04CR1_segment_0_clip_0000.h5
+          - Santos2017_subject3_PDS04CR1_segment_0_clip_0001.h5
+          - Santos2017_subject3_PDS04CR2_segment_0_clip_0003.h5
+          - Santos2017_subject3_PDS04OR1_segment_0_clip_0004.h5
+          - Santos2017_subject3_PDS04OR2_segment_0_clip_0000.h5
+          - Santos2017_subject3_PDS04OR3_segment_0_clip_0000.h5
+          - Santos2017_subject3_PDS04OR3_segment_0_clip_0004.h5
+      subject4:
+        holdout_clips:
+          - Santos2017_subject4_PDS05CR1_segment_0_clip_0001.h5
+          - Santos2017_subject4_PDS05CR2_segment_0_clip_0000.h5
+          - Santos2017_subject4_PDS05OR1_segment_0_clip_0001.h5
+          - Santos2017_subject4_PDS05OR1_segment_0_clip_0004.h5
+          - Santos2017_subject4_PDS05OR2_segment_0_clip_0000.h5
+          - Santos2017_subject4_PDS05OR2_segment_0_clip_0001.h5
+          - Santos2017_subject4_PDS05OR3_segment_0_clip_0000.h5
+      subject5:
+        holdout_clips:
+          - Santos2017_subject5_PDS06CR3_segment_0_clip_0002.h5
+          - Santos2017_subject5_PDS06CR3_segment_0_clip_0003.h5
+          - Santos2017_subject5_PDS06OR2_segment_0_clip_0001.h5
+          - Santos2017_subject5_PDS06OR2_segment_0_clip_0002.h5
+          - Santos2017_subject5_PDS06OR3_segment_0_clip_0000.h5
+          - Santos2017_subject5_PDS06OR3_segment_0_clip_0001.h5
+          - Santos2017_subject5_PDS06OR3_segment_0_clip_0004.h5
+      subject6:
+        holdout_clips:
+          - Santos2017_subject6_PDS07CR1_segment_0_clip_0001.h5
+          - Santos2017_subject6_PDS07CR1_segment_0_clip_0005.h5
+          - Santos2017_subject6_PDS07CR2_segment_0_clip_0001.h5
+          - Santos2017_subject6_PDS07CR3_segment_0_clip_0002.h5
+          - Santos2017_subject6_PDS07OR1_segment_0_clip_0000.h5
+          - Santos2017_subject6_PDS07OR1_segment_0_clip_0004.h5
+          - Santos2017_subject6_PDS07OR2_segment_0_clip_0001.h5
+      subject7:
+        holdout_clips:
+          - Santos2017_subject7_PDS08CR3_segment_0_clip_0005.h5
+          - Santos2017_subject7_PDS08OR1_segment_0_clip_0001.h5
+          - Santos2017_subject7_PDS08OR1_segment_0_clip_0004.h5
+          - Santos2017_subject7_PDS08OR1_segment_0_clip_0005.h5
+          - Santos2017_subject7_PDS08OR2_segment_0_clip_0003.h5
+          - Santos2017_subject7_PDS08OR3_segment_0_clip_0000.h5
+          - Santos2017_subject7_PDS08OR3_segment_0_clip_0004.h5
+      subject8:
+        holdout_clips:
+          - Santos2017_subject8_PDS09CR2_segment_0_clip_0001.h5
+          - Santos2017_subject8_PDS09CR2_segment_0_clip_0002.h5
+          - Santos2017_subject8_PDS09CR3_segment_0_clip_0005.h5
+          - Santos2017_subject8_PDS09OR1_segment_0_clip_0001.h5
+          - Santos2017_subject8_PDS09OR1_segment_0_clip_0003.h5
+          - Santos2017_subject8_PDS09OR1_segment_0_clip_0004.h5
+          - Santos2017_subject8_PDS09OR2_segment_0_clip_0005.h5
+      subject9:
+        holdout_clips:
+          - Santos2017_subject9_PDS10CR2_segment_0_clip_0000.h5
+          - Santos2017_subject9_PDS10CR2_segment_0_clip_0001.h5
+          - Santos2017_subject9_PDS10CR2_segment_0_clip_0005.h5
+          - Santos2017_subject9_PDS10CR3_segment_0_clip_0000.h5
+          - Santos2017_subject9_PDS10OR1_segment_0_clip_0002.h5
+          - Santos2017_subject9_PDS10OR3_segment_0_clip_0000.h5
+          - Santos2017_subject9_PDS10OR3_segment_0_clip_0005.h5
+      subject10:
+        holdout_clips:
+          - Santos2017_subject10_PDS11CR1_segment_0_clip_0002.h5
+          - Santos2017_subject10_PDS11CR2_segment_0_clip_0000.h5
+          - Santos2017_subject10_PDS11CR2_segment_0_clip_0005.h5
+          - Santos2017_subject10_PDS11CR3_segment_0_clip_0004.h5
+          - Santos2017_subject10_PDS11OR1_segment_0_clip_0005.h5
+          - Santos2017_subject10_PDS11OR2_segment_0_clip_0003.h5
+          - Santos2017_subject10_PDS11OR3_segment_0_clip_0005.h5
+      subject11:
+        holdout_clips:
+          - Santos2017_subject11_PDS12CR2_segment_0_clip_0001.h5
+          - Santos2017_subject11_PDS12OR1_segment_0_clip_0000.h5
+          - Santos2017_subject11_PDS12OR1_segment_0_clip_0002.h5
+          - Santos2017_subject11_PDS12OR2_segment_0_clip_0000.h5
+          - Santos2017_subject11_PDS12OR2_segment_0_clip_0003.h5
+          - Santos2017_subject11_PDS12OR2_segment_0_clip_0004.h5
+          - Santos2017_subject11_PDS12OR3_segment_0_clip_0002.h5
+      subject12:
+        holdout_clips:
+          - Santos2017_subject12_PDS13CR1_segment_0_clip_0000.h5
+          - Santos2017_subject12_PDS13CR1_segment_0_clip_0002.h5
+          - Santos2017_subject12_PDS13CR3_segment_0_clip_0000.h5
+          - Santos2017_subject12_PDS13CR3_segment_0_clip_0004.h5
+          - Santos2017_subject12_PDS13OR2_segment_0_clip_0003.h5
+          - Santos2017_subject12_PDS13OR2_segment_0_clip_0005.h5
+          - Santos2017_subject12_PDS13OR3_segment_0_clip_0004.h5
+      subject13:
+        holdout_clips:
+          - Santos2017_subject13_PDS14CR1_segment_0_clip_0004.h5
+          - Santos2017_subject13_PDS14CR3_segment_0_clip_0000.h5
+          - Santos2017_subject13_PDS14OR1_segment_0_clip_0003.h5
+          - Santos2017_subject13_PDS14OR1_segment_0_clip_0005.h5
+          - Santos2017_subject13_PDS14OR2_segment_0_clip_0003.h5
+          - Santos2017_subject13_PDS14OR3_segment_0_clip_0000.h5
+          - Santos2017_subject13_PDS14OR3_segment_0_clip_0004.h5
+      subject14:
+        holdout_clips:
+          - Santos2017_subject14_PDS15CR2_segment_0_clip_0001.h5
+          - Santos2017_subject14_PDS15CR3_segment_0_clip_0001.h5
+          - Santos2017_subject14_PDS15OR1_segment_0_clip_0001.h5
+          - Santos2017_subject14_PDS15OR1_segment_0_clip_0002.h5
+          - Santos2017_subject14_PDS15OR1_segment_0_clip_0003.h5
+          - Santos2017_subject14_PDS15OR3_segment_0_clip_0002.h5
+          - Santos2017_subject14_PDS15OR3_segment_0_clip_0005.h5
+      subject15:
+        holdout_clips:
+          - Santos2017_subject15_PDS16CR2_segment_0_clip_0002.h5
+          - Santos2017_subject15_PDS16CR3_segment_0_clip_0000.h5
+          - Santos2017_subject15_PDS16CR3_segment_0_clip_0001.h5
+          - Santos2017_subject15_PDS16OR1_segment_0_clip_0000.h5
+          - Santos2017_subject15_PDS16OR1_segment_0_clip_0002.h5
+          - Santos2017_subject15_PDS16OR1_segment_0_clip_0003.h5
+          - Santos2017_subject15_PDS16OR2_segment_0_clip_0001.h5
+      subject16:
+        holdout_clips:
+          - Santos2017_subject16_PDS17CR1_segment_0_clip_0000.h5
+          - Santos2017_subject16_PDS17CR2_segment_0_clip_0003.h5
+          - Santos2017_subject16_PDS17CR2_segment_0_clip_0005.h5
+          - Santos2017_subject16_PDS17OR1_segment_0_clip_0001.h5
+          - Santos2017_subject16_PDS17OR2_segment_0_clip_0000.h5
+          - Santos2017_subject16_PDS17OR2_segment_0_clip_0001.h5
+          - Santos2017_subject16_PDS17OR3_segment_0_clip_0000.h5
+      subject17:
+        holdout_clips:
+          - Santos2017_subject17_PDS18CR3_segment_0_clip_0001.h5
+          - Santos2017_subject17_PDS18CR3_segment_0_clip_0002.h5
+          - Santos2017_subject17_PDS18OR1_segment_0_clip_0002.h5
+          - Santos2017_subject17_PDS18OR1_segment_0_clip_0003.h5
+          - Santos2017_subject17_PDS18OR2_segment_0_clip_0003.h5
+          - Santos2017_subject17_PDS18OR2_segment_0_clip_0004.h5
+          - Santos2017_subject17_PDS18OR2_segment_0_clip_0005.h5
+      subject18:
+        holdout_clips:
+          - Santos2017_subject18_PDS19CR1_segment_0_clip_0005.h5
+          - Santos2017_subject18_PDS19CR2_segment_0_clip_0003.h5
+          - Santos2017_subject18_PDS19CR2_segment_0_clip_0004.h5
+          - Santos2017_subject18_PDS19CR3_segment_0_clip_0001.h5
+          - Santos2017_subject18_PDS19CR3_segment_0_clip_0004.h5
+          - Santos2017_subject18_PDS19OR3_segment_0_clip_0000.h5
+          - Santos2017_subject18_PDS19OR3_segment_0_clip_0002.h5
+      subject19:
+        holdout_clips:
+          - Santos2017_subject19_PDS20CR1_segment_0_clip_0005.h5
+          - Santos2017_subject19_PDS20CR2_segment_0_clip_0000.h5
+          - Santos2017_subject19_PDS20CR3_segment_0_clip_0002.h5
+          - Santos2017_subject19_PDS20CR3_segment_0_clip_0003.h5
+          - Santos2017_subject19_PDS20OR1_segment_0_clip_0001.h5
+          - Santos2017_subject19_PDS20OR1_segment_0_clip_0003.h5
+          - Santos2017_subject19_PDS20OR2_segment_0_clip_0001.h5
+      subject20:
+        holdout_clips:
+          - Santos2017_subject20_PDS21CR1_segment_0_clip_0004.h5
+          - Santos2017_subject20_PDS21CR3_segment_0_clip_0000.h5
+          - Santos2017_subject20_PDS21CR3_segment_0_clip_0003.h5
+          - Santos2017_subject20_PDS21OR2_segment_0_clip_0000.h5
+          - Santos2017_subject20_PDS21OR2_segment_0_clip_0002.h5
+          - Santos2017_subject20_PDS21OR2_segment_0_clip_0005.h5
+          - Santos2017_subject20_PDS21OR3_segment_0_clip_0002.h5
+      subject21:
+        holdout_clips:
+          - Santos2017_subject21_PDS22CR1_segment_0_clip_0000.h5
+          - Santos2017_subject21_PDS22CR1_segment_0_clip_0005.h5
+          - Santos2017_subject21_PDS22CR2_segment_0_clip_0000.h5
+          - Santos2017_subject21_PDS22CR2_segment_0_clip_0001.h5
+          - Santos2017_subject21_PDS22CR2_segment_0_clip_0003.h5
+          - Santos2017_subject21_PDS22CR3_segment_0_clip_0003.h5
+          - Santos2017_subject21_PDS22OR2_segment_0_clip_0003.h5
+      subject22:
+        holdout_clips:
+          - Santos2017_subject22_PDS23CR1_segment_0_clip_0003.h5
+          - Santos2017_subject22_PDS23CR1_segment_0_clip_0004.h5
+          - Santos2017_subject22_PDS23CR2_segment_0_clip_0001.h5
+          - Santos2017_subject22_PDS23CR3_segment_0_clip_0002.h5
+          - Santos2017_subject22_PDS23CR3_segment_0_clip_0003.h5
+          - Santos2017_subject22_PDS23OR2_segment_0_clip_0005.h5
+          - Santos2017_subject22_PDS23OR3_segment_0_clip_0003.h5
+      subject23:
+        holdout_clips:
+          - Santos2017_subject23_PDS24OR1_segment_0_clip_0002.h5
+          - Santos2017_subject23_PDS24OR2_segment_0_clip_0002.h5
+          - Santos2017_subject23_PDS24OR2_segment_0_clip_0003.h5
+          - Santos2017_subject23_PDS24OR2_segment_0_clip_0004.h5
+          - Santos2017_subject23_PDS24OR2_segment_0_clip_0005.h5
+          - Santos2017_subject23_PDS24OR3_segment_0_clip_0003.h5
+          - Santos2017_subject23_PDS24OR3_segment_0_clip_0005.h5
+      subject24:
+        holdout_clips:
+          - Santos2017_subject24_PDS25CR2_segment_0_clip_0002.h5
+          - Santos2017_subject24_PDS25CR2_segment_0_clip_0004.h5
+          - Santos2017_subject24_PDS25OR2_segment_0_clip_0000.h5
+          - Santos2017_subject24_PDS25OR2_segment_0_clip_0004.h5
+          - Santos2017_subject24_PDS25OR3_segment_0_clip_0000.h5
+          - Santos2017_subject24_PDS25OR3_segment_0_clip_0004.h5
+          - Santos2017_subject24_PDS25OR3_segment_0_clip_0005.h5
+      subject25:
+        holdout_clips:
+          - Santos2017_subject25_PDS26CR2_segment_0_clip_0002.h5
+          - Santos2017_subject25_PDS26CR3_segment_0_clip_0002.h5
+          - Santos2017_subject25_PDS26CR3_segment_0_clip_0003.h5
+          - Santos2017_subject25_PDS26CR3_segment_0_clip_0005.h5
+          - Santos2017_subject25_PDS26OR3_segment_0_clip_0001.h5
+          - Santos2017_subject25_PDS26OR3_segment_0_clip_0003.h5
+          - Santos2017_subject25_PDS26OR3_segment_0_clip_0005.h5
+      subject26:
+        holdout_clips:
+          - Santos2017_subject26_PDS27CR1_segment_0_clip_0004.h5
+          - Santos2017_subject26_PDS27CR2_segment_0_clip_0004.h5
+          - Santos2017_subject26_PDS27CR3_segment_0_clip_0003.h5
+          - Santos2017_subject26_PDS27CR3_segment_0_clip_0005.h5
+          - Santos2017_subject26_PDS27OR1_segment_0_clip_0000.h5
+          - Santos2017_subject26_PDS27OR1_segment_0_clip_0003.h5
+          - Santos2017_subject26_PDS27OR2_segment_0_clip_0004.h5
+      subject27:
+        holdout_clips:
+          - Santos2017_subject27_PDS28CR1_segment_0_clip_0005.h5
+          - Santos2017_subject27_PDS28CR2_segment_0_clip_0002.h5
+          - Santos2017_subject27_PDS28CR2_segment_0_clip_0003.h5
+          - Santos2017_subject27_PDS28CR3_segment_0_clip_0000.h5
+          - Santos2017_subject27_PDS28CR3_segment_0_clip_0002.h5
+          - Santos2017_subject27_PDS28OR1_segment_0_clip_0004.h5
+          - Santos2017_subject27_PDS28OR3_segment_0_clip_0004.h5
+      subject28:
+        holdout_clips:
+          - Santos2017_subject28_PDS29CR1_segment_0_clip_0004.h5
+          - Santos2017_subject28_PDS29CR2_segment_0_clip_0003.h5
+          - Santos2017_subject28_PDS29CR2_segment_0_clip_0004.h5
+          - Santos2017_subject28_PDS29CR3_segment_0_clip_0001.h5
+          - Santos2017_subject28_PDS29CR3_segment_0_clip_0005.h5
+          - Santos2017_subject28_PDS29OR2_segment_0_clip_0002.h5
+          - Santos2017_subject28_PDS29OR3_segment_0_clip_0002.h5
+      subject29:
+        holdout_clips:
+          - Santos2017_subject29_PDS30CR1_segment_0_clip_0003.h5
+          - Santos2017_subject29_PDS30CR3_segment_0_clip_0000.h5
+          - Santos2017_subject29_PDS30CR3_segment_0_clip_0001.h5
+          - Santos2017_subject29_PDS30OR2_segment_0_clip_0002.h5
+          - Santos2017_subject29_PDS30OR2_segment_0_clip_0004.h5
+          - Santos2017_subject29_PDS30OR2_segment_0_clip_0005.h5
+          - Santos2017_subject29_PDS30OR3_segment_0_clip_0004.h5
+      subject30:
+        holdout_clips:
+          - Santos2017_subject30_PDS31CR2_segment_0_clip_0002.h5
+          - Santos2017_subject30_PDS31CR3_segment_0_clip_0001.h5
+          - Santos2017_subject30_PDS31CR3_segment_0_clip_0002.h5
+          - Santos2017_subject30_PDS31OR2_segment_0_clip_0000.h5
+          - Santos2017_subject30_PDS31OR2_segment_0_clip_0002.h5
+          - Santos2017_subject30_PDS31OR3_segment_0_clip_0001.h5
+          - Santos2017_subject30_PDS31OR3_segment_0_clip_0003.h5
+      subject31:
+        holdout_clips:
+          - Santos2017_subject31_PDS32CR1_segment_0_clip_0001.h5
+          - Santos2017_subject31_PDS32CR1_segment_0_clip_0005.h5
+          - Santos2017_subject31_PDS32OR1_segment_0_clip_0003.h5
+          - Santos2017_subject31_PDS32OR1_segment_0_clip_0005.h5
+          - Santos2017_subject31_PDS32OR2_segment_0_clip_0000.h5
+          - Santos2017_subject31_PDS32OR2_segment_0_clip_0001.h5
+          - Santos2017_subject31_PDS32OR3_segment_0_clip_0001.h5
+      subject32:
+        holdout_clips:
+          - Santos2017_subject32_PDS33CR1_segment_0_clip_0001.h5
+          - Santos2017_subject32_PDS33CR1_segment_0_clip_0002.h5
+          - Santos2017_subject32_PDS33CR2_segment_0_clip_0002.h5
+          - Santos2017_subject32_PDS33OR1_segment_0_clip_0002.h5
+          - Santos2017_subject32_PDS33OR2_segment_0_clip_0001.h5
+          - Santos2017_subject32_PDS33OR2_segment_0_clip_0005.h5
+          - Santos2017_subject32_PDS33OR3_segment_0_clip_0003.h5
+      subject33:
+        holdout_clips:
+          - Santos2017_subject33_PDS34CR1_segment_0_clip_0003.h5
+          - Santos2017_subject33_PDS34CR2_segment_0_clip_0002.h5
+          - Santos2017_subject33_PDS34CR2_segment_0_clip_0005.h5
+          - Santos2017_subject33_PDS34CR3_segment_0_clip_0000.h5
+          - Santos2017_subject33_PDS34OR2_segment_0_clip_0003.h5
+          - Santos2017_subject33_PDS34OR2_segment_0_clip_0005.h5
+          - Santos2017_subject33_PDS34OR3_segment_0_clip_0004.h5
+      subject34:
+        holdout_clips:
+          - Santos2017_subject34_PDS35CR3_segment_0_clip_0001.h5
+          - Santos2017_subject34_PDS35OR1_segment_0_clip_0002.h5
+          - Santos2017_subject34_PDS35OR1_segment_0_clip_0003.h5
+          - Santos2017_subject34_PDS35OR2_segment_0_clip_0000.h5
+          - Santos2017_subject34_PDS35OR2_segment_0_clip_0004.h5
+          - Santos2017_subject34_PDS35OR2_segment_0_clip_0005.h5
+          - Santos2017_subject34_PDS35OR3_segment_0_clip_0005.h5
+      subject35:
+        holdout_clips:
+          - Santos2017_subject35_PDS36CR1_segment_0_clip_0000.h5
+          - Santos2017_subject35_PDS36CR1_segment_0_clip_0005.h5
+          - Santos2017_subject35_PDS36CR3_segment_0_clip_0003.h5
+          - Santos2017_subject35_PDS36CR3_segment_0_clip_0004.h5
+          - Santos2017_subject35_PDS36CR3_segment_0_clip_0005.h5
+          - Santos2017_subject35_PDS36OR2_segment_0_clip_0000.h5
+          - Santos2017_subject35_PDS36OR2_segment_0_clip_0002.h5
+      subject36:
+        holdout_clips:
+          - Santos2017_subject36_PDS37CR1_segment_0_clip_0003.h5
+          - Santos2017_subject36_PDS37CR1_segment_0_clip_0004.h5
+          - Santos2017_subject36_PDS37CR3_segment_0_clip_0002.h5
+          - Santos2017_subject36_PDS37OR1_segment_0_clip_0002.h5
+          - Santos2017_subject36_PDS37OR1_segment_0_clip_0004.h5
+          - Santos2017_subject36_PDS37OR2_segment_0_clip_0000.h5
+          - Santos2017_subject36_PDS37OR3_segment_0_clip_0004.h5
+      subject37:
+        holdout_clips:
+          - Santos2017_subject37_PDS38CR1_segment_0_clip_0001.h5
+          - Santos2017_subject37_PDS38CR1_segment_0_clip_0002.h5
+          - Santos2017_subject37_PDS38CR1_segment_0_clip_0004.h5
+          - Santos2017_subject37_PDS38CR3_segment_0_clip_0000.h5
+          - Santos2017_subject37_PDS38CR3_segment_0_clip_0003.h5
+          - Santos2017_subject37_PDS38OR1_segment_0_clip_0001.h5
+          - Santos2017_subject37_PDS38OR3_segment_0_clip_0004.h5
+      subject38:
+        holdout_clips:
+          - Santos2017_subject38_PDS39CR2_segment_0_clip_0001.h5
+          - Santos2017_subject38_PDS39CR2_segment_0_clip_0002.h5
+          - Santos2017_subject38_PDS39CR3_segment_0_clip_0001.h5
+          - Santos2017_subject38_PDS39CR3_segment_0_clip_0002.h5
+          - Santos2017_subject38_PDS39CR3_segment_0_clip_0003.h5
+          - Santos2017_subject38_PDS39OR1_segment_0_clip_0004.h5
+          - Santos2017_subject38_PDS39OR3_segment_0_clip_0000.h5
+      subject39:
+        holdout_clips:
+          - Santos2017_subject39_PDS40CR2_segment_0_clip_0001.h5
+          - Santos2017_subject39_PDS40CR2_segment_0_clip_0003.h5
+          - Santos2017_subject39_PDS40CR2_segment_0_clip_0004.h5
+          - Santos2017_subject39_PDS40CR3_segment_0_clip_0004.h5
+          - Santos2017_subject39_PDS40OR1_segment_0_clip_0005.h5
+          - Santos2017_subject39_PDS40OR3_segment_0_clip_0000.h5
+          - Santos2017_subject39_PDS40OR3_segment_0_clip_0003.h5
+      subject40:
+        holdout_clips:
+          - Santos2017_subject40_PDS41CR1_segment_0_clip_0004.h5
+          - Santos2017_subject40_PDS41CR2_segment_0_clip_0000.h5
+          - Santos2017_subject40_PDS41CR3_segment_0_clip_0000.h5
+          - Santos2017_subject40_PDS41CR3_segment_0_clip_0003.h5
+          - Santos2017_subject40_PDS41OR1_segment_0_clip_0001.h5
+          - Santos2017_subject40_PDS41OR1_segment_0_clip_0003.h5
+          - Santos2017_subject40_PDS41OR2_segment_0_clip_0003.h5
+      subject41:
+        holdout_clips:
+          - Santos2017_subject41_PDS42CR1_segment_0_clip_0002.h5
+          - Santos2017_subject41_PDS42CR2_segment_0_clip_0001.h5
+          - Santos2017_subject41_PDS42CR3_segment_0_clip_0004.h5
+          - Santos2017_subject41_PDS42OR1_segment_0_clip_0004.h5
+          - Santos2017_subject41_PDS42OR1_segment_0_clip_0005.h5
+          - Santos2017_subject41_PDS42OR2_segment_0_clip_0003.h5
+          - Santos2017_subject41_PDS42OR3_segment_0_clip_0004.h5
+      subject42:
+        holdout_clips:
+          - Santos2017_subject42_PDS43CR1_segment_0_clip_0000.h5
+          - Santos2017_subject42_PDS43CR2_segment_0_clip_0000.h5
+          - Santos2017_subject42_PDS43CR2_segment_0_clip_0005.h5
+          - Santos2017_subject42_PDS43CR3_segment_0_clip_0001.h5
+          - Santos2017_subject42_PDS43OR1_segment_0_clip_0003.h5
+          - Santos2017_subject42_PDS43OR2_segment_0_clip_0002.h5
+          - Santos2017_subject42_PDS43OR3_segment_0_clip_0001.h5
+      subject43:
+        holdout_clips:
+          - Santos2017_subject43_PDS44CR2_segment_0_clip_0003.h5
+          - Santos2017_subject43_PDS44CR2_segment_0_clip_0005.h5
+          - Santos2017_subject43_PDS44CR3_segment_0_clip_0005.h5
+          - Santos2017_subject43_PDS44OR1_segment_0_clip_0001.h5
+          - Santos2017_subject43_PDS44OR2_segment_0_clip_0001.h5
+          - Santos2017_subject43_PDS44OR2_segment_0_clip_0003.h5
+          - Santos2017_subject43_PDS44OR2_segment_0_clip_0005.h5
+      subject44:
+        holdout_clips:
+          - Santos2017_subject44_PDS45CR2_segment_0_clip_0004.h5
+          - Santos2017_subject44_PDS45CR3_segment_0_clip_0005.h5
+          - Santos2017_subject44_PDS45OR2_segment_0_clip_0003.h5
+          - Santos2017_subject44_PDS45OR2_segment_0_clip_0005.h5
+          - Santos2017_subject44_PDS45OR3_segment_0_clip_0000.h5
+          - Santos2017_subject44_PDS45OR3_segment_0_clip_0002.h5
+          - Santos2017_subject44_PDS45OR3_segment_0_clip_0004.h5
+      subject45:
+        holdout_clips:
+          - Santos2017_subject45_PDS46CR1_segment_0_clip_0005.h5
+          - Santos2017_subject45_PDS46CR3_segment_0_clip_0002.h5
+          - Santos2017_subject45_PDS46CR3_segment_0_clip_0003.h5
+          - Santos2017_subject45_PDS46CR3_segment_0_clip_0005.h5
+          - Santos2017_subject45_PDS46OR2_segment_0_clip_0000.h5
+          - Santos2017_subject45_PDS46OR2_segment_0_clip_0004.h5
+          - Santos2017_subject45_PDS46OR3_segment_0_clip_0005.h5
+      subject46:
+        holdout_clips:
+          - Santos2017_subject46_PDS47CR1_segment_0_clip_0001.h5
+          - Santos2017_subject46_PDS47CR1_segment_0_clip_0005.h5
+          - Santos2017_subject46_PDS47CR3_segment_0_clip_0003.h5
+          - Santos2017_subject46_PDS47OR1_segment_0_clip_0002.h5
+          - Santos2017_subject46_PDS47OR1_segment_0_clip_0003.h5
+          - Santos2017_subject46_PDS47OR2_segment_0_clip_0000.h5
+          - Santos2017_subject46_PDS47OR3_segment_0_clip_0001.h5
+      subject47:
+        holdout_clips:
+          - Santos2017_subject47_PDS48CR3_segment_0_clip_0001.h5
+          - Santos2017_subject47_PDS48CR3_segment_0_clip_0004.h5
+          - Santos2017_subject47_PDS48CR3_segment_0_clip_0005.h5
+          - Santos2017_subject47_PDS48OR1_segment_0_clip_0001.h5
+          - Santos2017_subject47_PDS48OR1_segment_0_clip_0003.h5
+          - Santos2017_subject47_PDS48OR1_segment_0_clip_0004.h5
+          - Santos2017_subject47_PDS48OR2_segment_0_clip_0004.h5
+      subject48:
+        holdout_clips:
+          - Santos2017_subject48_PDS49CR1_segment_0_clip_0000.h5
+          - Santos2017_subject48_PDS49CR1_segment_0_clip_0005.h5
+          - Santos2017_subject48_PDS49CR2_segment_0_clip_0001.h5
+          - Santos2017_subject48_PDS49CR3_segment_0_clip_0000.h5
+          - Santos2017_subject48_PDS49CR3_segment_0_clip_0005.h5
+          - Santos2017_subject48_PDS49OR1_segment_0_clip_0005.h5
+          - Santos2017_subject48_PDS49OR3_segment_0_clip_0003.h5
+  Scherpereel2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      AB01:
+        holdout_clips:
+          - Scherpereel2023_AB01_poses_1_segment_0_clip_0006.h5
+          - Scherpereel2023_AB01_poses_1_segment_0_clip_0009.h5
+          - Scherpereel2023_AB01_cutting_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB01_cutting_1_segment_15_clip_0000.h5
+          - Scherpereel2023_AB01_cutting_1_segment_17_clip_0000.h5
+          - Scherpereel2023_AB01_cutting_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB01_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB01_tire_run_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB01_tire_run_1_segment_7_clip_0000.h5
+          - Scherpereel2023_AB01_tire_run_1_segment_8_clip_0000.h5
+          - Scherpereel2023_AB01_lunges_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB01_lunges_1_segment_5_clip_0001.h5
+          - Scherpereel2023_AB01_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB01_squats_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB01_jump_1_segment_2_clip_0003.h5
+          - Scherpereel2023_AB01_jump_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB01_jump_2_segment_0_clip_0007.h5
+      AB03:
+        holdout_clips:
+          - Scherpereel2023_AB03_poses_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB03_poses_1_segment_0_clip_0002.h5
+          - Scherpereel2023_AB03_lunges_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB03_side_shuffle_1_segment_0_clip_0002.h5
+          - Scherpereel2023_AB03_tire_run_1_segment_10_clip_0000.h5
+          - Scherpereel2023_AB03_tire_run_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB03_tire_run_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB03_tire_run_1_segment_7_clip_0000.h5
+          - Scherpereel2023_AB03_tire_run_1_segment_8_clip_0000.h5
+          - Scherpereel2023_AB03_lunges_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB03_lunges_1_segment_0_clip_0002.h5
+          - Scherpereel2023_AB03_lunges_1_segment_2_clip_0001.h5
+          - Scherpereel2023_AB03_jump_1_segment_1_clip_0001.h5
+          - Scherpereel2023_AB03_jump_2_segment_0_clip_0003.h5
+      AB05:
+        holdout_clips:
+          - Scherpereel2023_AB05_poses_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB05_cutting_1_segment_13_clip_0000.h5
+          - Scherpereel2023_AB05_cutting_1_segment_16_clip_0000.h5
+          - Scherpereel2023_AB05_cutting_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB05_cutting_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB05_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_2_segment_1_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_2_segment_1_clip_0002.h5
+          - Scherpereel2023_AB05_tire_run_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB05_tire_run_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_1_segment_4_clip_0001.h5
+          - Scherpereel2023_AB05_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB05_lunges_1_segment_7_clip_0000.h5
+          - Scherpereel2023_AB05_jump_1_2_segment_0_clip_0002.h5
+          - Scherpereel2023_AB05_jump_1_2_segment_0_clip_0003.h5
+      AB06:
+        holdout_clips:
+          - Scherpereel2023_AB06_poses_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB06_poses_1_segment_0_clip_0007.h5
+          - Scherpereel2023_AB06_cutting_1_segment_10_clip_0000.h5
+          - Scherpereel2023_AB06_cutting_1_segment_11_clip_0000.h5
+          - Scherpereel2023_AB06_cutting_1_segment_14_clip_0000.h5
+          - Scherpereel2023_AB06_cutting_1_segment_22_clip_0000.h5
+          - Scherpereel2023_AB06_cutting_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB06_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB06_lunges_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB06_tire_run_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB06_tire_run_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB06_lunges_1_segment_8_clip_0001.h5
+          - Scherpereel2023_AB06_lunges_1_segment_9_clip_0001.h5
+          - Scherpereel2023_AB06_squats_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB06_squats_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB06_jump_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB06_jump_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB06_jump_1_segment_0_clip_0007.h5
+          - Scherpereel2023_AB06_jump_2_segment_0_clip_0000.h5
+      AB07:
+        holdout_clips:
+          - Scherpereel2023_AB07_poses_1_segment_0_clip_0008.h5
+          - Scherpereel2023_AB07_poses_1_segment_0_clip_0009.h5
+          - Scherpereel2023_AB07_poses_1_segment_0_clip_0012.h5
+          - Scherpereel2023_AB07_cutting_1_segment_11_clip_0000.h5
+          - Scherpereel2023_AB07_cutting_1_segment_14_clip_0000.h5
+          - Scherpereel2023_AB07_cutting_1_segment_16_clip_0000.h5
+          - Scherpereel2023_AB07_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB07_lateral_jump_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB07_lunges_2_segment_1_clip_0002.h5
+          - Scherpereel2023_AB07_tire_run_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB07_tire_run_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB07_lunges_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB07_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB07_squats_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB07_jump_2_segment_0_clip_0002.h5
+          - Scherpereel2023_AB07_jump_3_segment_0_clip_0000.h5
+          - Scherpereel2023_AB07_jump_3_segment_0_clip_0004.h5
+      AB08:
+        holdout_clips:
+          - Scherpereel2023_AB08_poses_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB08_poses_1_segment_0_clip_0009.h5
+          - Scherpereel2023_AB08_cutting_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB08_cutting_1_segment_14_clip_0000.h5
+          - Scherpereel2023_AB08_cutting_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB08_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB08_lateral_jump_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB08_lunges_2_segment_2_clip_0000.h5
+          - Scherpereel2023_AB08_tire_run_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB08_tire_run_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB08_lunges_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB08_lunges_1_segment_1_clip_0004.h5
+          - Scherpereel2023_AB08_lunges_1_segment_2_clip_0001.h5
+          - Scherpereel2023_AB08_squats_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB08_squats_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB08_squats_1_segment_1_clip_0003.h5
+          - Scherpereel2023_AB08_jump_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB08_jump_1_segment_0_clip_0003.h5
+          - Scherpereel2023_AB08_jump_2_segment_1_clip_0000.h5
+      AB09:
+        holdout_clips:
+          - Scherpereel2023_AB09_poses_1_segment_0_clip_0003.h5
+          - Scherpereel2023_AB09_poses_1_segment_0_clip_0004.h5
+          - Scherpereel2023_AB09_cutting_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB09_cutting_1_segment_18_clip_0000.h5
+          - Scherpereel2023_AB09_cutting_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB09_cutting_1_segment_7_clip_0000.h5
+          - Scherpereel2023_AB09_cutting_1_segment_8_clip_0000.h5
+          - Scherpereel2023_AB09_side_shuffle_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB09_tire_run_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB09_tire_run_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB09_lunges_1_segment_2_clip_0001.h5
+          - Scherpereel2023_AB09_lunges_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB09_lunges_1_segment_4_clip_0001.h5
+          - Scherpereel2023_AB09_squats_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB09_squats_1_segment_1_clip_0001.h5
+          - Scherpereel2023_AB09_jump_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB09_jump_2_segment_0_clip_0001.h5
+          - Scherpereel2023_AB09_jump_2_segment_0_clip_0002.h5
+      AB10:
+        holdout_clips:
+          - Scherpereel2023_AB10_poses_1_segment_0_clip_0006.h5
+          - Scherpereel2023_AB10_poses_1_segment_0_clip_0009.h5
+          - Scherpereel2023_AB10_cutting_1_segment_11_clip_0000.h5
+          - Scherpereel2023_AB10_cutting_1_segment_15_clip_0000.h5
+          - Scherpereel2023_AB10_cutting_1_segment_17_clip_0000.h5
+          - Scherpereel2023_AB10_cutting_1_segment_9_clip_0000.h5
+          - Scherpereel2023_AB10_lunges_2_segment_2_clip_0000.h5
+          - Scherpereel2023_AB10_tire_run_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB10_tire_run_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB10_tire_run_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB10_lunges_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB10_lunges_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB10_lunges_1_segment_5_clip_0001.h5
+          - Scherpereel2023_AB10_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB10_squats_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB10_squats_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB10_squats_1_segment_1_clip_0001.h5
+          - Scherpereel2023_AB10_jump_3_segment_0_clip_0000.h5
+          - Scherpereel2023_AB10_jump_3_segment_0_clip_0001.h5
+      AB11:
+        holdout_clips:
+          - Scherpereel2023_AB11_poses_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB11_poses_1_segment_0_clip_0006.h5
+          - Scherpereel2023_AB11_cutting_1_segment_11_clip_0000.h5
+          - Scherpereel2023_AB11_cutting_1_segment_13_clip_0000.h5
+          - Scherpereel2023_AB11_cutting_1_segment_14_clip_0000.h5
+          - Scherpereel2023_AB11_cutting_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB11_cutting_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB11_cutting_1_segment_8_clip_0000.h5
+          - Scherpereel2023_AB11_side_shuffle_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB11_tire_run_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB11_lunges_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB11_lunges_1_segment_3_clip_0001.h5
+          - Scherpereel2023_AB11_lunges_1_segment_3_clip_0003.h5
+          - Scherpereel2023_AB11_lunges_1_segment_3_clip_0004.h5
+          - Scherpereel2023_AB11_lunges_1_segment_4_clip_0004.h5
+          - Scherpereel2023_AB11_lunges_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB11_lunges_1_segment_5_clip_0002.h5
+          - Scherpereel2023_AB11_squats_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB11_squats_1_segment_1_clip_0001.h5
+          - Scherpereel2023_AB11_jump_1_segment_0_clip_0002.h5
+          - Scherpereel2023_AB11_jump_1_segment_0_clip_0003.h5
+          - Scherpereel2023_AB11_jump_3_segment_1_clip_0002.h5
+          - Scherpereel2023_AB11_jump_3_segment_2_clip_0000.h5
+      AB12:
+        holdout_clips:
+          - Scherpereel2023_AB12_poses_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB12_poses_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB12_cutting_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB12_cutting_1_segment_18_clip_0000.h5
+          - Scherpereel2023_AB12_cutting_1_segment_22_clip_0000.h5
+          - Scherpereel2023_AB12_cutting_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB12_lunges_2_segment_0_clip_0004.h5
+          - Scherpereel2023_AB12_lunges_2_segment_0_clip_0006.h5
+          - Scherpereel2023_AB12_tire_run_1_segment_10_clip_0000.h5
+          - Scherpereel2023_AB12_tire_run_1_segment_2_clip_0000.h5
+          - Scherpereel2023_AB12_tire_run_1_segment_3_clip_0000.h5
+          - Scherpereel2023_AB12_tire_run_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB12_lunges_1_segment_0_clip_0003.h5
+          - Scherpereel2023_AB12_lunges_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB12_lunges_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB12_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB12_lunges_1_segment_7_clip_0002.h5
+          - Scherpereel2023_AB12_lunges_1_segment_7_clip_0004.h5
+          - Scherpereel2023_AB12_jump_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB12_jump_2_segment_0_clip_0002.h5
+          - Scherpereel2023_AB12_jump_3_segment_0_clip_0003.h5
+          - Scherpereel2023_AB12_jump_3_segment_1_clip_0002.h5
+      AB13:
+        holdout_clips:
+          - Scherpereel2023_AB13_poses_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB13_poses_1_segment_0_clip_0008.h5
+          - Scherpereel2023_AB13_cutting_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB13_cutting_1_segment_12_clip_0000.h5
+          - Scherpereel2023_AB13_cutting_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB13_cutting_1_segment_8_clip_0000.h5
+          - Scherpereel2023_AB13_cutting_1_segment_9_clip_0000.h5
+          - Scherpereel2023_AB13_lunges_2_segment_0_clip_0004.h5
+          - Scherpereel2023_AB13_tire_run_1_segment_0_clip_0000.h5
+          - Scherpereel2023_AB13_tire_run_1_segment_5_clip_0000.h5
+          - Scherpereel2023_AB13_lunges_1_segment_0_clip_0001.h5
+          - Scherpereel2023_AB13_lunges_1_segment_12_clip_0001.h5
+          - Scherpereel2023_AB13_lunges_1_segment_13_clip_0000.h5
+          - Scherpereel2023_AB13_lunges_1_segment_3_clip_0001.h5
+          - Scherpereel2023_AB13_lunges_1_segment_4_clip_0000.h5
+          - Scherpereel2023_AB13_lunges_1_segment_5_clip_0001.h5
+          - Scherpereel2023_AB13_lunges_1_segment_6_clip_0000.h5
+          - Scherpereel2023_AB13_lunges_1_segment_8_clip_0001.h5
+          - Scherpereel2023_AB13_squats_1_segment_0_clip_0005.h5
+          - Scherpereel2023_AB13_squats_1_segment_1_clip_0001.h5
+          - Scherpereel2023_AB13_jump_1_segment_1_clip_0000.h5
+          - Scherpereel2023_AB13_jump_2_segment_0_clip_0000.h5
+          - Scherpereel2023_AB13_jump_3_segment_0_clip_0000.h5
+          - Scherpereel2023_AB13_jump_3_segment_1_clip_0004.h5
+  Tan2021:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      s1:
+        holdout_clips:
+          - Tan2021_s1_mini_SI_24_segment_0_clip_0004.h5
+          - Tan2021_s1_mini_SI_24_segment_0_clip_0005.h5
+          - Tan2021_s1_mini_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s1_mini_SI_28_segment_0_clip_0002.h5
+          - Tan2021_s1_mini_SI_28_segment_0_clip_0006.h5
+          - Tan2021_s1_mini_SI_28_segment_0_clip_0007.h5
+          - Tan2021_s1_mini_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s1_mini_SR_28_segment_0_clip_0004.h5
+          - Tan2021_s1_mini_SR_28_segment_0_clip_0006.h5
+          - Tan2021_s1_mini_baseline_24_segment_0_clip_0000.h5
+          - Tan2021_s1_mini_baseline_28_segment_0_clip_0003.h5
+          - Tan2021_s1_nike_SI_28_segment_0_clip_0003.h5
+          - Tan2021_s1_nike_SI_28_segment_0_clip_0008.h5
+          - Tan2021_s1_nike_SI_28_segment_0_clip_0009.h5
+          - Tan2021_s1_nike_SR_28_segment_0_clip_0001.h5
+          - Tan2021_s1_nike_SR_28_segment_0_clip_0003.h5
+          - Tan2021_s1_nike_SR_28_segment_0_clip_0005.h5
+          - Tan2021_s1_nike_SR_28_segment_0_clip_0006.h5
+          - Tan2021_s1_nike_SR_28_segment_0_clip_0011.h5
+          - Tan2021_s1_nike_baseline_24_segment_0_clip_0001.h5
+          - Tan2021_s1_nike_baseline_24_segment_0_clip_0003.h5
+          - Tan2021_s1_nike_baseline_24_segment_0_clip_0004.h5
+      s3:
+        holdout_clips:
+          - Tan2021_s3_mini_SI_24_segment_0_clip_0008.h5
+          - Tan2021_s3_mini_SI_24_segment_0_clip_0011.h5
+          - Tan2021_s3_mini_SI_24_segment_0_clip_0012.h5
+          - Tan2021_s3_mini_SI_28_segment_0_clip_0004.h5
+          - Tan2021_s3_mini_SI_28_segment_0_clip_0007.h5
+          - Tan2021_s3_mini_SI_28_segment_0_clip_0010.h5
+          - Tan2021_s3_nike_SR_28_segment_0_clip_0000.h5
+          - Tan2021_s3_nike_SR_28_segment_0_clip_0006.h5
+          - Tan2021_s3_nike_SR_28_segment_0_clip_0007.h5
+          - Tan2021_s3_nike_SR_28_segment_0_clip_0008.h5
+      s4:
+        holdout_clips:
+          - Tan2021_s4_mini_SI_24_segment_0_clip_0001.h5
+          - Tan2021_s4_mini_SI_24_segment_0_clip_0009.h5
+          - Tan2021_s4_mini_SI_24_segment_0_clip_0011.h5
+          - Tan2021_s4_mini_SI_24_segment_0_clip_0014.h5
+          - Tan2021_s4_mini_SI_28_segment_0_clip_0003.h5
+          - Tan2021_s4_mini_SI_28_segment_0_clip_0006.h5
+          - Tan2021_s4_nike_SI_24_segment_0_clip_0002.h5
+          - Tan2021_s4_nike_SI_24_segment_0_clip_0006.h5
+          - Tan2021_s4_nike_SI_24_segment_0_clip_0007.h5
+          - Tan2021_s4_nike_SI_24_segment_0_clip_0011.h5
+          - Tan2021_s4_nike_SI_28_segment_0_clip_0005.h5
+          - Tan2021_s4_nike_SI_28_segment_0_clip_0008.h5
+          - Tan2021_s4_nike_SR_24_segment_0_clip_0001.h5
+          - Tan2021_s4_nike_SR_24_segment_0_clip_0010.h5
+          - Tan2021_s4_nike_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s4_nike_SR_28_segment_0_clip_0009.h5
+      s5:
+        holdout_clips:
+          - Tan2021_s5_mini_SI_24_segment_0_clip_0003.h5
+          - Tan2021_s5_mini_SI_28_segment_0_clip_0002.h5
+          - Tan2021_s5_mini_SI_28_segment_0_clip_0004.h5
+          - Tan2021_s5_mini_SR_24_segment_0_clip_0007.h5
+          - Tan2021_s5_mini_SR_24_segment_0_clip_0008.h5
+          - Tan2021_s5_mini_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s5_mini_SR_28_segment_0_clip_0007.h5
+          - Tan2021_s5_mini_SR_28_segment_0_clip_0013.h5
+          - Tan2021_s5_mini_baseline_24_segment_0_clip_0000.h5
+          - Tan2021_s5_mini_baseline_28_segment_0_clip_0003.h5
+          - Tan2021_s5_mini_baseline_28_segment_0_clip_0005.h5
+          - Tan2021_s5_nike_SI_24_segment_0_clip_0006.h5
+          - Tan2021_s5_nike_SI_24_segment_0_clip_0009.h5
+          - Tan2021_s5_nike_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s5_nike_SI_28_segment_0_clip_0005.h5
+          - Tan2021_s5_nike_SI_28_segment_0_clip_0006.h5
+          - Tan2021_s5_nike_SI_28_segment_0_clip_0008.h5
+          - Tan2021_s5_nike_SI_28_segment_0_clip_0009.h5
+          - Tan2021_s5_nike_SR_24_segment_0_clip_0003.h5
+          - Tan2021_s5_nike_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s5_nike_SR_28_segment_0_clip_0009.h5
+          - Tan2021_s5_nike_baseline_24_segment_0_clip_0006.h5
+          - Tan2021_s5_nike_baseline_28_segment_0_clip_0001.h5
+          - Tan2021_s5_nike_baseline_28_segment_0_clip_0002.h5
+      s6:
+        holdout_clips:
+          - Tan2021_s6_mini_SI_24_segment_0_clip_0004.h5
+          - Tan2021_s6_mini_SI_24_segment_0_clip_0005.h5
+          - Tan2021_s6_mini_SI_24_segment_0_clip_0008.h5
+          - Tan2021_s6_mini_SI_28_segment_0_clip_0000.h5
+          - Tan2021_s6_mini_SI_28_segment_0_clip_0002.h5
+          - Tan2021_s6_mini_SI_28_segment_0_clip_0005.h5
+          - Tan2021_s6_mini_SR_24_segment_0_clip_0006.h5
+          - Tan2021_s6_mini_baseline_24_segment_0_clip_0001.h5
+          - Tan2021_s6_mini_baseline_28_segment_0_clip_0003.h5
+          - Tan2021_s6_mini_baseline_28_segment_0_clip_0005.h5
+          - Tan2021_s6_nike_SI_24_segment_0_clip_0001.h5
+          - Tan2021_s6_nike_SI_24_segment_0_clip_0007.h5
+          - Tan2021_s6_nike_SI_24_segment_0_clip_0008.h5
+          - Tan2021_s6_nike_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s6_nike_SI_28_segment_0_clip_0006.h5
+          - Tan2021_s6_nike_SR_24_segment_0_clip_0008.h5
+          - Tan2021_s6_nike_SR_24_segment_0_clip_0010.h5
+          - Tan2021_s6_nike_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s6_nike_SR_28_segment_0_clip_0002.h5
+          - Tan2021_s6_nike_baseline_24_segment_0_clip_0004.h5
+          - Tan2021_s6_nike_baseline_24_segment_0_clip_0005.h5
+          - Tan2021_s6_nike_baseline_28_segment_0_clip_0001.h5
+          - Tan2021_s6_nike_baseline_28_segment_0_clip_0004.h5
+      s7:
+        holdout_clips:
+          - Tan2021_s7_mini_SI_24_segment_0_clip_0004.h5
+          - Tan2021_s7_mini_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s7_mini_SI_28_segment_0_clip_0008.h5
+          - Tan2021_s7_mini_SR_24_segment_0_clip_0005.h5
+          - Tan2021_s7_mini_SR_24_segment_0_clip_0008.h5
+          - Tan2021_s7_mini_SR_28_segment_0_clip_0000.h5
+          - Tan2021_s7_mini_SR_28_segment_0_clip_0011.h5
+          - Tan2021_s7_mini_SR_28_segment_0_clip_0012.h5
+          - Tan2021_s7_mini_baseline_24_segment_0_clip_0004.h5
+          - Tan2021_s7_mini_baseline_24_segment_0_clip_0005.h5
+          - Tan2021_s7_mini_baseline_28_segment_0_clip_0001.h5
+          - Tan2021_s7_nike_SI_24_segment_0_clip_0000.h5
+          - Tan2021_s7_nike_SI_24_segment_0_clip_0007.h5
+          - Tan2021_s7_nike_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s7_nike_SI_28_segment_0_clip_0004.h5
+          - Tan2021_s7_nike_SI_28_segment_0_clip_0009.h5
+          - Tan2021_s7_nike_SR_24_segment_0_clip_0002.h5
+          - Tan2021_s7_nike_SR_24_segment_0_clip_0003.h5
+          - Tan2021_s7_nike_SR_24_segment_0_clip_0007.h5
+          - Tan2021_s7_nike_SR_24_segment_0_clip_0009.h5
+          - Tan2021_s7_nike_baseline_28_segment_0_clip_0000.h5
+          - Tan2021_s7_nike_baseline_28_segment_0_clip_0003.h5
+          - Tan2021_s7_nike_baseline_28_segment_0_clip_0006.h5
+      s8:
+        holdout_clips:
+          - Tan2021_s8_mini_SI_24_segment_0_clip_0002.h5
+          - Tan2021_s8_mini_SI_24_segment_0_clip_0006.h5
+          - Tan2021_s8_mini_SI_24_segment_0_clip_0007.h5
+          - Tan2021_s8_mini_SI_28_segment_0_clip_0000.h5
+          - Tan2021_s8_mini_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s8_mini_SI_28_segment_0_clip_0004.h5
+          - Tan2021_s8_mini_SR_24_segment_0_clip_0002.h5
+          - Tan2021_s8_mini_SR_24_segment_0_clip_0005.h5
+          - Tan2021_s8_mini_SR_28_segment_0_clip_0000.h5
+          - Tan2021_s8_mini_SR_28_segment_0_clip_0007.h5
+          - Tan2021_s8_mini_SR_28_segment_0_clip_0010.h5
+          - Tan2021_s8_mini_SR_28_segment_0_clip_0012.h5
+          - Tan2021_s8_mini_baseline_24_segment_0_clip_0001.h5
+          - Tan2021_s8_mini_baseline_28_segment_0_clip_0002.h5
+          - Tan2021_s8_nike_SR_24_segment_0_clip_0006.h5
+          - Tan2021_s8_nike_SR_28_segment_0_clip_0000.h5
+          - Tan2021_s8_nike_SR_28_segment_0_clip_0005.h5
+          - Tan2021_s8_nike_SR_28_segment_0_clip_0006.h5
+          - Tan2021_s8_nike_SR_28_segment_0_clip_0008.h5
+          - Tan2021_s8_nike_SR_28_segment_0_clip_0011.h5
+          - Tan2021_s8_nike_baseline_28_segment_0_clip_0003.h5
+      s9:
+        holdout_clips:
+          - Tan2021_s9_mini_SI_24_segment_0_clip_0000.h5
+          - Tan2021_s9_mini_SI_24_segment_1_clip_0005.h5
+          - Tan2021_s9_mini_SI_28_segment_0_clip_0004.h5
+          - Tan2021_s9_mini_SI_28_segment_0_clip_0006.h5
+          - Tan2021_s9_mini_SR_24_segment_0_clip_0003.h5
+          - Tan2021_s9_mini_SR_24_segment_0_clip_0004.h5
+          - Tan2021_s9_mini_SR_24_segment_0_clip_0006.h5
+          - Tan2021_s9_mini_SR_24_segment_0_clip_0008.h5
+          - Tan2021_s9_mini_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s9_mini_SR_28_segment_0_clip_0006.h5
+          - Tan2021_s9_nike_SI_24_segment_2_clip_0000.h5
+          - Tan2021_s9_nike_SI_24_segment_2_clip_0001.h5
+          - Tan2021_s9_nike_SI_24_segment_2_clip_0003.h5
+          - Tan2021_s9_nike_SI_28_segment_0_clip_0000.h5
+          - Tan2021_s9_nike_SI_28_segment_0_clip_0001.h5
+          - Tan2021_s9_nike_SR_24_segment_0_clip_0012.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0000.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0001.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0005.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0007.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0009.h5
+          - Tan2021_s9_nike_SR_28_segment_0_clip_0012.h5
+          - Tan2021_s9_nike_baseline_28_segment_0_clip_0002.h5
+          - Tan2021_s9_nike_baseline_28_segment_0_clip_0004.h5
+          - Tan2021_s9_nike_baseline_28_segment_0_clip_0005.h5
+  Tan2022:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      '02':
+        holdout_clips:
+          - Tan2022_02_baseline_segment_0_clip_0001.h5
+          - Tan2022_02_baseline_segment_0_clip_0002.h5
+          - Tan2022_02_baseline_segment_0_clip_0003.h5
+          - Tan2022_02_baseline_segment_0_clip_0006.h5
+          - Tan2022_02_baseline_segment_0_clip_0008.h5
+          - Tan2022_02_fpa_segment_0_clip_0001.h5
+          - Tan2022_02_fpa_segment_0_clip_0003.h5
+          - Tan2022_02_fpa_segment_0_clip_0009.h5
+          - Tan2022_02_fpa_segment_0_clip_0017.h5
+          - Tan2022_02_fpa_segment_0_clip_0019.h5
+          - Tan2022_02_fpa_segment_0_clip_0020.h5
+          - Tan2022_02_step_width_segment_0_clip_0000.h5
+          - Tan2022_02_step_width_segment_0_clip_0004.h5
+          - Tan2022_02_step_width_segment_0_clip_0012.h5
+          - Tan2022_02_step_width_segment_0_clip_0026.h5
+          - Tan2022_02_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_02_trunk_sway_segment_0_clip_0015.h5
+          - Tan2022_02_trunk_sway_segment_0_clip_0025.h5
+          - Tan2022_02_trunk_sway_segment_0_clip_0026.h5
+      '04':
+        holdout_clips:
+          - Tan2022_04_baseline_segment_0_clip_0003.h5
+          - Tan2022_04_baseline_segment_0_clip_0005.h5
+          - Tan2022_04_baseline_segment_0_clip_0007.h5
+          - Tan2022_04_fpa_segment_0_clip_0000.h5
+          - Tan2022_04_fpa_segment_0_clip_0015.h5
+          - Tan2022_04_fpa_segment_0_clip_0025.h5
+          - Tan2022_04_step_width_segment_0_clip_0005.h5
+          - Tan2022_04_step_width_segment_0_clip_0016.h5
+          - Tan2022_04_step_width_segment_0_clip_0017.h5
+          - Tan2022_04_step_width_segment_0_clip_0019.h5
+          - Tan2022_04_step_width_segment_0_clip_0020.h5
+          - Tan2022_04_step_width_segment_0_clip_0023.h5
+          - Tan2022_04_step_width_segment_0_clip_0024.h5
+          - Tan2022_04_step_width_segment_0_clip_0025.h5
+          - Tan2022_04_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_04_trunk_sway_segment_0_clip_0009.h5
+          - Tan2022_04_trunk_sway_segment_0_clip_0013.h5
+          - Tan2022_04_trunk_sway_segment_0_clip_0015.h5
+          - Tan2022_04_trunk_sway_segment_0_clip_0024.h5
+      '05':
+        holdout_clips:
+          - Tan2022_05_baseline_segment_0_clip_0008.h5
+          - Tan2022_05_baseline_segment_0_clip_0009.h5
+          - Tan2022_05_baseline_segment_0_clip_0010.h5
+          - Tan2022_05_fpa_segment_0_clip_0000.h5
+          - Tan2022_05_fpa_segment_0_clip_0003.h5
+          - Tan2022_05_fpa_segment_0_clip_0005.h5
+          - Tan2022_05_fpa_segment_0_clip_0022.h5
+          - Tan2022_05_step_width_segment_0_clip_0000.h5
+          - Tan2022_05_step_width_segment_0_clip_0010.h5
+          - Tan2022_05_step_width_segment_0_clip_0013.h5
+          - Tan2022_05_step_width_segment_0_clip_0015.h5
+          - Tan2022_05_step_width_segment_0_clip_0021.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0001.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0005.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0008.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0010.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0012.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0018.h5
+          - Tan2022_05_trunk_sway_segment_0_clip_0022.h5
+      '06':
+        holdout_clips:
+          - Tan2022_06_baseline_segment_0_clip_0012.h5
+          - Tan2022_06_fpa_segment_0_clip_0001.h5
+          - Tan2022_06_fpa_segment_0_clip_0014.h5
+          - Tan2022_06_fpa_segment_0_clip_0016.h5
+          - Tan2022_06_fpa_segment_0_clip_0024.h5
+          - Tan2022_06_step_width_segment_0_clip_0000.h5
+          - Tan2022_06_step_width_segment_0_clip_0007.h5
+          - Tan2022_06_step_width_segment_0_clip_0014.h5
+          - Tan2022_06_step_width_segment_0_clip_0016.h5
+          - Tan2022_06_step_width_segment_0_clip_0017.h5
+          - Tan2022_06_step_width_segment_0_clip_0023.h5
+          - Tan2022_06_step_width_segment_0_clip_0026.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0001.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0007.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0008.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0014.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0020.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0022.h5
+          - Tan2022_06_trunk_sway_segment_0_clip_0023.h5
+      '07':
+        holdout_clips:
+          - Tan2022_07_baseline_segment_0_clip_0008.h5
+          - Tan2022_07_baseline_segment_0_clip_0010.h5
+          - Tan2022_07_baseline_segment_0_clip_0011.h5
+          - Tan2022_07_baseline_segment_0_clip_0012.h5
+          - Tan2022_07_fpa_segment_0_clip_0006.h5
+          - Tan2022_07_fpa_segment_0_clip_0019.h5
+          - Tan2022_07_fpa_segment_0_clip_0027.h5
+          - Tan2022_07_step_width_segment_0_clip_0002.h5
+          - Tan2022_07_step_width_segment_0_clip_0006.h5
+          - Tan2022_07_step_width_segment_0_clip_0010.h5
+          - Tan2022_07_step_width_segment_0_clip_0011.h5
+          - Tan2022_07_step_width_segment_0_clip_0012.h5
+          - Tan2022_07_step_width_segment_0_clip_0013.h5
+          - Tan2022_07_step_width_segment_0_clip_0014.h5
+          - Tan2022_07_step_width_segment_0_clip_0017.h5
+          - Tan2022_07_step_width_segment_0_clip_0019.h5
+          - Tan2022_07_trunk_sway_segment_0_clip_0016.h5
+          - Tan2022_07_trunk_sway_segment_0_clip_0018.h5
+          - Tan2022_07_trunk_sway_segment_0_clip_0024.h5
+      08:
+        holdout_clips:
+          - Tan2022_08_baseline_segment_0_clip_0006.h5
+          - Tan2022_08_baseline_segment_0_clip_0007.h5
+          - Tan2022_08_baseline_segment_0_clip_0012.h5
+          - Tan2022_08_fpa_segment_0_clip_0002.h5
+          - Tan2022_08_fpa_segment_0_clip_0003.h5
+          - Tan2022_08_fpa_segment_0_clip_0023.h5
+          - Tan2022_08_step_width_segment_0_clip_0001.h5
+          - Tan2022_08_step_width_segment_0_clip_0004.h5
+          - Tan2022_08_step_width_segment_0_clip_0006.h5
+          - Tan2022_08_step_width_segment_0_clip_0011.h5
+          - Tan2022_08_step_width_segment_0_clip_0013.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0002.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0007.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0016.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0023.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0025.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0026.h5
+          - Tan2022_08_trunk_sway_segment_0_clip_0027.h5
+      09:
+        holdout_clips:
+          - Tan2022_09_fpa_segment_0_clip_0001.h5
+          - Tan2022_09_fpa_segment_0_clip_0002.h5
+          - Tan2022_09_fpa_segment_0_clip_0007.h5
+          - Tan2022_09_fpa_segment_0_clip_0015.h5
+          - Tan2022_09_fpa_segment_0_clip_0016.h5
+          - Tan2022_09_fpa_segment_0_clip_0023.h5
+          - Tan2022_09_fpa_segment_0_clip_0027.h5
+          - Tan2022_09_step_width_segment_0_clip_0004.h5
+          - Tan2022_09_step_width_segment_0_clip_0005.h5
+          - Tan2022_09_step_width_segment_0_clip_0007.h5
+          - Tan2022_09_step_width_segment_0_clip_0014.h5
+          - Tan2022_09_step_width_segment_0_clip_0021.h5
+          - Tan2022_09_step_width_segment_0_clip_0024.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0003.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0005.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0010.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0011.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0016.h5
+          - Tan2022_09_trunk_sway_segment_0_clip_0018.h5
+      '10':
+        holdout_clips:
+          - Tan2022_10_baseline_segment_0_clip_0000.h5
+          - Tan2022_10_baseline_segment_0_clip_0003.h5
+          - Tan2022_10_baseline_segment_0_clip_0008.h5
+          - Tan2022_10_fpa_segment_0_clip_0005.h5
+          - Tan2022_10_fpa_segment_0_clip_0010.h5
+          - Tan2022_10_fpa_segment_0_clip_0021.h5
+          - Tan2022_10_fpa_segment_0_clip_0026.h5
+          - Tan2022_10_step_width_segment_0_clip_0002.h5
+          - Tan2022_10_step_width_segment_0_clip_0003.h5
+          - Tan2022_10_step_width_segment_0_clip_0010.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0002.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0003.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0008.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0012.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0013.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0015.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0019.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0020.h5
+          - Tan2022_10_trunk_sway_segment_0_clip_0025.h5
+      '11':
+        holdout_clips:
+          - Tan2022_11_baseline_segment_0_clip_0003.h5
+          - Tan2022_11_baseline_segment_0_clip_0006.h5
+          - Tan2022_11_baseline_segment_0_clip_0010.h5
+          - Tan2022_11_baseline_segment_0_clip_0011.h5
+          - Tan2022_11_fpa_segment_0_clip_0006.h5
+          - Tan2022_11_fpa_segment_0_clip_0007.h5
+          - Tan2022_11_fpa_segment_0_clip_0014.h5
+          - Tan2022_11_fpa_segment_0_clip_0026.h5
+          - Tan2022_11_step_width_segment_0_clip_0000.h5
+          - Tan2022_11_step_width_segment_0_clip_0002.h5
+          - Tan2022_11_step_width_segment_0_clip_0006.h5
+          - Tan2022_11_step_width_segment_0_clip_0007.h5
+          - Tan2022_11_step_width_segment_0_clip_0012.h5
+          - Tan2022_11_step_width_segment_0_clip_0017.h5
+          - Tan2022_11_step_width_segment_0_clip_0026.h5
+          - Tan2022_11_trunk_sway_segment_0_clip_0003.h5
+          - Tan2022_11_trunk_sway_segment_0_clip_0007.h5
+          - Tan2022_11_trunk_sway_segment_0_clip_0023.h5
+          - Tan2022_11_trunk_sway_segment_0_clip_0026.h5
+      '12':
+        holdout_clips:
+          - Tan2022_12_baseline_segment_0_clip_0006.h5
+          - Tan2022_12_baseline_segment_0_clip_0010.h5
+          - Tan2022_12_fpa_segment_0_clip_0001.h5
+          - Tan2022_12_fpa_segment_0_clip_0007.h5
+          - Tan2022_12_fpa_segment_0_clip_0014.h5
+          - Tan2022_12_fpa_segment_0_clip_0021.h5
+          - Tan2022_12_fpa_segment_0_clip_0023.h5
+          - Tan2022_12_step_width_segment_0_clip_0003.h5
+          - Tan2022_12_step_width_segment_0_clip_0012.h5
+          - Tan2022_12_step_width_segment_0_clip_0013.h5
+          - Tan2022_12_step_width_segment_0_clip_0014.h5
+          - Tan2022_12_step_width_segment_0_clip_0015.h5
+          - Tan2022_12_step_width_segment_0_clip_0021.h5
+          - Tan2022_12_step_width_segment_0_clip_0024.h5
+          - Tan2022_12_trunk_sway_segment_0_clip_0008.h5
+          - Tan2022_12_trunk_sway_segment_0_clip_0010.h5
+          - Tan2022_12_trunk_sway_segment_0_clip_0015.h5
+          - Tan2022_12_trunk_sway_segment_0_clip_0017.h5
+          - Tan2022_12_trunk_sway_segment_0_clip_0027.h5
+      '13':
+        holdout_clips:
+          - Tan2022_13_baseline_segment_0_clip_0000.h5
+          - Tan2022_13_baseline_segment_0_clip_0005.h5
+          - Tan2022_13_baseline_segment_0_clip_0007.h5
+          - Tan2022_13_fpa_segment_0_clip_0004.h5
+          - Tan2022_13_fpa_segment_0_clip_0013.h5
+          - Tan2022_13_fpa_segment_0_clip_0014.h5
+          - Tan2022_13_fpa_segment_0_clip_0015.h5
+          - Tan2022_13_fpa_segment_0_clip_0019.h5
+          - Tan2022_13_fpa_segment_0_clip_0024.h5
+          - Tan2022_13_fpa_segment_0_clip_0025.h5
+          - Tan2022_13_fpa_segment_0_clip_0026.h5
+          - Tan2022_13_step_width_segment_0_clip_0000.h5
+          - Tan2022_13_step_width_segment_0_clip_0009.h5
+          - Tan2022_13_step_width_segment_0_clip_0021.h5
+          - Tan2022_13_step_width_segment_0_clip_0026.h5
+          - Tan2022_13_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_13_trunk_sway_segment_0_clip_0007.h5
+          - Tan2022_13_trunk_sway_segment_0_clip_0016.h5
+          - Tan2022_13_trunk_sway_segment_0_clip_0017.h5
+      '14':
+        holdout_clips:
+          - Tan2022_14_baseline_segment_0_clip_0000.h5
+          - Tan2022_14_baseline_segment_0_clip_0005.h5
+          - Tan2022_14_baseline_segment_0_clip_0009.h5
+          - Tan2022_14_fpa_segment_0_clip_0002.h5
+          - Tan2022_14_fpa_segment_0_clip_0003.h5
+          - Tan2022_14_fpa_segment_0_clip_0009.h5
+          - Tan2022_14_fpa_segment_0_clip_0016.h5
+          - Tan2022_14_step_width_segment_0_clip_0004.h5
+          - Tan2022_14_step_width_segment_0_clip_0007.h5
+          - Tan2022_14_step_width_segment_0_clip_0009.h5
+          - Tan2022_14_step_width_segment_0_clip_0014.h5
+          - Tan2022_14_step_width_segment_0_clip_0022.h5
+          - Tan2022_14_step_width_segment_0_clip_0023.h5
+          - Tan2022_14_step_width_segment_0_clip_0027.h5
+          - Tan2022_14_trunk_sway_segment_0_clip_0002.h5
+          - Tan2022_14_trunk_sway_segment_0_clip_0016.h5
+          - Tan2022_14_trunk_sway_segment_0_clip_0021.h5
+          - Tan2022_14_trunk_sway_segment_0_clip_0025.h5
+          - Tan2022_14_trunk_sway_segment_0_clip_0026.h5
+      '15':
+        holdout_clips:
+          - Tan2022_15_baseline_segment_0_clip_0002.h5
+          - Tan2022_15_baseline_segment_0_clip_0009.h5
+          - Tan2022_15_baseline_segment_0_clip_0011.h5
+          - Tan2022_15_fpa_segment_0_clip_0001.h5
+          - Tan2022_15_fpa_segment_0_clip_0008.h5
+          - Tan2022_15_fpa_segment_0_clip_0024.h5
+          - Tan2022_15_fpa_segment_0_clip_0027.h5
+          - Tan2022_15_step_width_segment_0_clip_0000.h5
+          - Tan2022_15_step_width_segment_0_clip_0005.h5
+          - Tan2022_15_step_width_segment_0_clip_0010.h5
+          - Tan2022_15_step_width_segment_0_clip_0012.h5
+          - Tan2022_15_step_width_segment_0_clip_0013.h5
+          - Tan2022_15_step_width_segment_0_clip_0014.h5
+          - Tan2022_15_step_width_segment_0_clip_0017.h5
+          - Tan2022_15_trunk_sway_segment_0_clip_0004.h5
+          - Tan2022_15_trunk_sway_segment_0_clip_0010.h5
+          - Tan2022_15_trunk_sway_segment_0_clip_0012.h5
+          - Tan2022_15_trunk_sway_segment_0_clip_0019.h5
+          - Tan2022_15_trunk_sway_segment_0_clip_0021.h5
+      '17':
+        holdout_clips:
+          - Tan2022_17_baseline_segment_0_clip_0009.h5
+          - Tan2022_17_baseline_segment_0_clip_0010.h5
+          - Tan2022_17_fpa_segment_0_clip_0000.h5
+          - Tan2022_17_fpa_segment_0_clip_0001.h5
+          - Tan2022_17_fpa_segment_0_clip_0008.h5
+          - Tan2022_17_fpa_segment_0_clip_0011.h5
+          - Tan2022_17_fpa_segment_0_clip_0015.h5
+          - Tan2022_17_fpa_segment_0_clip_0018.h5
+          - Tan2022_17_fpa_segment_0_clip_0026.h5
+          - Tan2022_17_step_width_segment_0_clip_0001.h5
+          - Tan2022_17_step_width_segment_0_clip_0002.h5
+          - Tan2022_17_step_width_segment_0_clip_0009.h5
+          - Tan2022_17_step_width_segment_0_clip_0010.h5
+          - Tan2022_17_step_width_segment_0_clip_0014.h5
+          - Tan2022_17_step_width_segment_0_clip_0024.h5
+          - Tan2022_17_step_width_segment_0_clip_0026.h5
+          - Tan2022_17_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_17_trunk_sway_segment_0_clip_0012.h5
+          - Tan2022_17_trunk_sway_segment_0_clip_0026.h5
+      '18':
+        holdout_clips:
+          - Tan2022_18_baseline_segment_0_clip_0009.h5
+          - Tan2022_18_fpa_segment_0_clip_0000.h5
+          - Tan2022_18_fpa_segment_0_clip_0005.h5
+          - Tan2022_18_fpa_segment_0_clip_0006.h5
+          - Tan2022_18_fpa_segment_0_clip_0009.h5
+          - Tan2022_18_fpa_segment_0_clip_0012.h5
+          - Tan2022_18_fpa_segment_0_clip_0017.h5
+          - Tan2022_18_fpa_segment_0_clip_0019.h5
+          - Tan2022_18_step_width_segment_0_clip_0003.h5
+          - Tan2022_18_step_width_segment_0_clip_0018.h5
+          - Tan2022_18_step_width_segment_0_clip_0022.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0003.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0005.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0008.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0011.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0013.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0014.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0024.h5
+          - Tan2022_18_trunk_sway_segment_0_clip_0027.h5
+      '19':
+        holdout_clips:
+          - Tan2022_19_baseline_segment_0_clip_0007.h5
+          - Tan2022_19_baseline_segment_0_clip_0008.h5
+          - Tan2022_19_fpa_segment_0_clip_0006.h5
+          - Tan2022_19_fpa_segment_0_clip_0022.h5
+          - Tan2022_19_fpa_segment_0_clip_0025.h5
+          - Tan2022_19_fpa_segment_0_clip_0027.h5
+          - Tan2022_19_step_width_segment_0_clip_0000.h5
+          - Tan2022_19_step_width_segment_0_clip_0004.h5
+          - Tan2022_19_step_width_segment_0_clip_0015.h5
+          - Tan2022_19_step_width_segment_0_clip_0016.h5
+          - Tan2022_19_step_width_segment_0_clip_0019.h5
+          - Tan2022_19_step_width_segment_0_clip_0023.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0003.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0006.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0010.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0011.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0012.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0013.h5
+          - Tan2022_19_trunk_sway_segment_0_clip_0018.h5
+      '20':
+        holdout_clips:
+          - Tan2022_20_baseline_segment_0_clip_0004.h5
+          - Tan2022_20_baseline_segment_0_clip_0005.h5
+          - Tan2022_20_baseline_segment_0_clip_0007.h5
+          - Tan2022_20_baseline_segment_0_clip_0009.h5
+          - Tan2022_20_baseline_segment_0_clip_0011.h5
+          - Tan2022_20_fpa_segment_0_clip_0023.h5
+          - Tan2022_20_fpa_segment_0_clip_0026.h5
+          - Tan2022_20_step_width_segment_0_clip_0006.h5
+          - Tan2022_20_step_width_segment_0_clip_0008.h5
+          - Tan2022_20_step_width_segment_0_clip_0016.h5
+          - Tan2022_20_step_width_segment_0_clip_0018.h5
+          - Tan2022_20_step_width_segment_0_clip_0023.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0001.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0004.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0005.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0007.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0009.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0013.h5
+          - Tan2022_20_trunk_sway_segment_0_clip_0025.h5
+  Wang2023:
+    activities: [walk, stand, run, lateral, flexion, jump]
+    subjects:
+      Subj04:
+        holdout_clips:
+          - Wang2023_Subj04_Subj04_walk_09_segment_0_clip_0003.h5
+          - Wang2023_Subj04_Subj04_walk_18_segment_0_clip_0002.h5
+          - Wang2023_Subj04_Subj04_walk_18_segment_0_clip_0005.h5
+          - Wang2023_Subj04_Subj04_walk_27_segment_0_clip_0006.h5
+          - Wang2023_Subj04_Subj04_walk_45_segment_0_clip_0002.h5
+          - Wang2023_Subj04_Subj04_walk_45_segment_0_clip_0004.h5
+          - Wang2023_Subj04_Subj04_walk_54_segment_0_clip_0003.h5
+          - Wang2023_Subj04_Subj04_walk_54_segment_0_clip_0006.h5
+          - Wang2023_Subj04_Subj04_run_63_segment_0_clip_0002.h5
+          - Wang2023_Subj04_Subj04_run_63_segment_0_clip_0003.h5
+          - Wang2023_Subj04_Subj04_run_81_segment_0_clip_0003.h5
+          - Wang2023_Subj04_Subj04_run_99_segment_0_clip_0000.h5
+          - Wang2023_Subj04_Subj04_lunge_segment_0_clip_0001.h5
+          - Wang2023_Subj04_Subj04_lunge_segment_0_clip_0005.h5
+          - Wang2023_Subj04_Subj04_lunge_segment_0_clip_0007.h5
+          - Wang2023_Subj04_Subj04_squat_segment_0_clip_0006.h5
+          - Wang2023_Subj04_Subj04_jump_segment_0_clip_0005.h5
+          - Wang2023_Subj04_Subj04_land_segment_0_clip_0006.h5
+          - Wang2023_Subj04_Subj04_land_segment_0_clip_0007.h5
+          - Wang2023_Subj04_Subj04_land_segment_0_clip_0009.h5
+      Subj05:
+        holdout_clips:
+          - Wang2023_Subj05_Subj05_walk_09_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_walk_09_segment_0_clip_0004.h5
+          - Wang2023_Subj05_Subj05_walk_27_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_walk_36_segment_0_clip_0000.h5
+          - Wang2023_Subj05_Subj05_walk_36_segment_0_clip_0002.h5
+          - Wang2023_Subj05_Subj05_walk_36_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_walk_36_segment_0_clip_0005.h5
+          - Wang2023_Subj05_Subj05_walk_54_segment_0_clip_0001.h5
+          - Wang2023_Subj05_Subj05_walk_54_segment_0_clip_0002.h5
+          - Wang2023_Subj05_Subj05_run_63_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_run_81_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_run_81_segment_0_clip_0004.h5
+          - Wang2023_Subj05_Subj05_run_99_segment_0_clip_0000.h5
+          - Wang2023_Subj05_Subj05_lunge_segment_0_clip_0004.h5
+          - Wang2023_Subj05_Subj05_lunge_segment_0_clip_0008.h5
+          - Wang2023_Subj05_Subj05_lunge_segment_0_clip_0010.h5
+          - Wang2023_Subj05_Subj05_squat_segment_0_clip_0001.h5
+          - Wang2023_Subj05_Subj05_squat_segment_0_clip_0003.h5
+          - Wang2023_Subj05_Subj05_squat_segment_0_clip_0005.h5
+          - Wang2023_Subj05_Subj05_jump_segment_0_clip_0002.h5
+          - Wang2023_Subj05_Subj05_jump_segment_0_clip_0004.h5
+          - Wang2023_Subj05_Subj05_land_segment_0_clip_0000.h5
+          - Wang2023_Subj05_Subj05_land_segment_0_clip_0002.h5
+      Subj06:
+        holdout_clips:
+          - Wang2023_Subj06_Subj06_walk_09_segment_2_clip_0001.h5
+          - Wang2023_Subj06_Subj06_walk_18_segment_0_clip_0002.h5
+          - Wang2023_Subj06_Subj06_walk_27_segment_0_clip_0004.h5
+          - Wang2023_Subj06_Subj06_walk_36_segment_0_clip_0002.h5
+          - Wang2023_Subj06_Subj06_walk_36_segment_0_clip_0003.h5
+          - Wang2023_Subj06_Subj06_walk_45_segment_0_clip_0006.h5
+          - Wang2023_Subj06_Subj06_walk_54_segment_0_clip_0002.h5
+          - Wang2023_Subj06_Subj06_walk_54_segment_0_clip_0005.h5
+          - Wang2023_Subj06_Subj06_run_63_segment_0_clip_0005.h5
+          - Wang2023_Subj06_Subj06_run_81_segment_0_clip_0004.h5
+          - Wang2023_Subj06_Subj06_run_99_segment_0_clip_0000.h5
+          - Wang2023_Subj06_Subj06_lunge_segment_0_clip_0000.h5
+          - Wang2023_Subj06_Subj06_lunge_segment_0_clip_0005.h5
+          - Wang2023_Subj06_Subj06_lunge_segment_0_clip_0008.h5
+          - Wang2023_Subj06_Subj06_lunge_segment_0_clip_0011.h5
+          - Wang2023_Subj06_Subj06_lunge_segment_0_clip_0016.h5
+          - Wang2023_Subj06_Subj06_squat_segment_0_clip_0006.h5
+          - Wang2023_Subj06_Subj06_squat_segment_0_clip_0008.h5
+          - Wang2023_Subj06_Subj06_jump_segment_0_clip_0005.h5
+          - Wang2023_Subj06_Subj06_jump_segment_0_clip_0006.h5
+          - Wang2023_Subj06_Subj06_land_segment_0_clip_0002.h5
+          - Wang2023_Subj06_Subj06_land_segment_0_clip_0003.h5
+      Subj07:
+        holdout_clips:
+          - Wang2023_Subj07_Subj07_walk_09_segment_0_clip_0004.h5
+          - Wang2023_Subj07_Subj07_walk_18_segment_0_clip_0000.h5
+          - Wang2023_Subj07_Subj07_walk_18_segment_0_clip_0002.h5
+          - Wang2023_Subj07_Subj07_walk_18_segment_0_clip_0003.h5
+          - Wang2023_Subj07_Subj07_walk_18_segment_0_clip_0006.h5
+          - Wang2023_Subj07_Subj07_walk_27_segment_0_clip_0001.h5
+          - Wang2023_Subj07_Subj07_walk_27_segment_0_clip_0005.h5
+          - Wang2023_Subj07_Subj07_walk_45_segment_0_clip_0005.h5
+          - Wang2023_Subj07_Subj07_run_63_segment_0_clip_0001.h5
+          - Wang2023_Subj07_Subj07_run_99_segment_0_clip_0003.h5
+          - Wang2023_Subj07_Subj07_run_99_segment_0_clip_0004.h5
+          - Wang2023_Subj07_Subj07_run_99_segment_0_clip_0005.h5
+          - Wang2023_Subj07_Subj07_lunge_part_0_segment_0_clip_0002.h5
+          - Wang2023_Subj07_Subj07_lunge_part_0_segment_0_clip_0004.h5
+          - Wang2023_Subj07_Subj07_squat_segment_0_clip_0002.h5
+          - Wang2023_Subj07_Subj07_squat_segment_0_clip_0004.h5
+          - Wang2023_Subj07_Subj07_jump_segment_0_clip_0005.h5
+          - Wang2023_Subj07_Subj07_land_segment_0_clip_0003.h5
+          - Wang2023_Subj07_Subj07_land_segment_0_clip_0008.h5
+          - Wang2023_Subj07_Subj07_land_segment_0_clip_0009.h5
+      Subj08:
+        holdout_clips:
+          - Wang2023_Subj08_Subj08_walk_09_segment_0_clip_0002.h5
+          - Wang2023_Subj08_Subj08_walk_27_segment_0_clip_0000.h5
+          - Wang2023_Subj08_Subj08_walk_27_segment_0_clip_0001.h5
+          - Wang2023_Subj08_Subj08_walk_27_segment_0_clip_0004.h5
+          - Wang2023_Subj08_Subj08_walk_36_segment_0_clip_0002.h5
+          - Wang2023_Subj08_Subj08_walk_36_segment_0_clip_0005.h5
+          - Wang2023_Subj08_Subj08_walk_45_segment_0_clip_0001.h5
+          - Wang2023_Subj08_Subj08_walk_54_segment_0_clip_0001.h5
+          - Wang2023_Subj08_Subj08_run_81_segment_0_clip_0000.h5
+          - Wang2023_Subj08_Subj08_run_81_segment_0_clip_0002.h5
+          - Wang2023_Subj08_Subj08_run_99_segment_0_clip_0002.h5
+          - Wang2023_Subj08_Subj08_run_99_segment_0_clip_0004.h5
+          - Wang2023_Subj08_Subj08_lunge_segment_0_clip_0006.h5
+          - Wang2023_Subj08_Subj08_lunge_segment_0_clip_0011.h5
+          - Wang2023_Subj08_Subj08_lunge_segment_0_clip_0018.h5
+          - Wang2023_Subj08_Subj08_squat_segment_0_clip_0001.h5
+          - Wang2023_Subj08_Subj08_squat_segment_0_clip_0006.h5
+          - Wang2023_Subj08_Subj08_squat_segment_0_clip_0008.h5
+          - Wang2023_Subj08_Subj08_jump_segment_0_clip_0009.h5
+          - Wang2023_Subj08_Subj08_land_segment_0_clip_0002.h5
+          - Wang2023_Subj08_Subj08_land_segment_0_clip_0004.h5
+          - Wang2023_Subj08_Subj08_land_segment_0_clip_0008.h5
+      Subj09:
+        holdout_clips:
+          - Wang2023_Subj09_Subj09_walk_09_segment_0_clip_0003.h5
+          - Wang2023_Subj09_Subj09_walk_18_segment_0_clip_0001.h5
+          - Wang2023_Subj09_Subj09_walk_18_segment_0_clip_0003.h5
+          - Wang2023_Subj09_Subj09_walk_18_segment_0_clip_0005.h5
+          - Wang2023_Subj09_Subj09_walk_27_segment_0_clip_0002.h5
+          - Wang2023_Subj09_Subj09_walk_45_segment_0_clip_0000.h5
+          - Wang2023_Subj09_Subj09_walk_45_segment_0_clip_0006.h5
+          - Wang2023_Subj09_Subj09_walk_54_segment_0_clip_0000.h5
+          - Wang2023_Subj09_Subj09_run_63_segment_0_clip_0003.h5
+          - Wang2023_Subj09_Subj09_run_81_segment_0_clip_0005.h5
+          - Wang2023_Subj09_Subj09_run_99_segment_0_clip_0003.h5
+          - Wang2023_Subj09_Subj09_run_99_segment_0_clip_0004.h5
+          - Wang2023_Subj09_Subj09_lunge_segment_0_clip_0002.h5
+          - Wang2023_Subj09_Subj09_lunge_segment_0_clip_0003.h5
+          - Wang2023_Subj09_Subj09_lunge_segment_0_clip_0009.h5
+          - Wang2023_Subj09_Subj09_squat_segment_0_clip_0000.h5
+          - Wang2023_Subj09_Subj09_squat_segment_0_clip_0008.h5
+          - Wang2023_Subj09_Subj09_jump_segment_0_clip_0005.h5
+          - Wang2023_Subj09_Subj09_jump_segment_0_clip_0007.h5
+          - Wang2023_Subj09_Subj09_jump_segment_0_clip_0008.h5
+      Subj10:
+        holdout_clips:
+          - Wang2023_Subj10_Subj10_walk_09_segment_0_clip_0001.h5
+          - Wang2023_Subj10_Subj10_walk_09_segment_0_clip_0005.h5
+          - Wang2023_Subj10_Subj10_walk_18_segment_0_clip_0002.h5
+          - Wang2023_Subj10_Subj10_walk_27_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_walk_36_segment_0_clip_0001.h5
+          - Wang2023_Subj10_Subj10_walk_36_segment_0_clip_0006.h5
+          - Wang2023_Subj10_Subj10_walk_45_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_walk_45_segment_0_clip_0004.h5
+          - Wang2023_Subj10_Subj10_run_63_segment_0_clip_0001.h5
+          - Wang2023_Subj10_Subj10_run_81_segment_0_clip_0002.h5
+          - Wang2023_Subj10_Subj10_run_99_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_run_99_segment_0_clip_0001.h5
+          - Wang2023_Subj10_Subj10_lunge_segment_0_clip_0002.h5
+          - Wang2023_Subj10_Subj10_lunge_segment_0_clip_0007.h5
+          - Wang2023_Subj10_Subj10_lunge_segment_0_clip_0011.h5
+          - Wang2023_Subj10_Subj10_squat_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_jump_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_jump_segment_0_clip_0007.h5
+          - Wang2023_Subj10_Subj10_land_segment_0_clip_0000.h5
+          - Wang2023_Subj10_Subj10_land_segment_0_clip_0001.h5
+      Subj11:
+        holdout_clips:
+          - Wang2023_Subj11_Subj11_walk_09_segment_0_clip_0003.h5
+          - Wang2023_Subj11_Subj11_walk_18_segment_0_clip_0003.h5
+          - Wang2023_Subj11_Subj11_walk_54_segment_0_clip_0000.h5
+          - Wang2023_Subj11_Subj11_walk_54_segment_0_clip_0002.h5
+          - Wang2023_Subj11_Subj11_walk_54_segment_0_clip_0005.h5
+          - Wang2023_Subj11_Subj11_run_63_segment_0_clip_0001.h5
+          - Wang2023_Subj11_Subj11_run_63_segment_0_clip_0004.h5
+          - Wang2023_Subj11_Subj11_run_99_segment_0_clip_0004.h5
+          - Wang2023_Subj11_Subj11_run_99_segment_0_clip_0005.h5
+          - Wang2023_Subj11_Subj11_lunge_segment_0_clip_0004.h5
+          - Wang2023_Subj11_Subj11_squat_segment_0_clip_0000.h5
+          - Wang2023_Subj11_Subj11_squat_segment_0_clip_0001.h5
+          - Wang2023_Subj11_Subj11_squat_segment_0_clip_0005.h5
+          - Wang2023_Subj11_Subj11_squat_segment_0_clip_0008.h5
+          - Wang2023_Subj11_Subj11_jump_segment_0_clip_0000.h5
+          - Wang2023_Subj11_Subj11_jump_segment_0_clip_0002.h5
+          - Wang2023_Subj11_Subj11_jump_segment_0_clip_0008.h5
+          - Wang2023_Subj11_Subj11_land_segment_0_clip_0008.h5
+      Subj12:
+        holdout_clips:
+          - Wang2023_Subj12_Subj12_walk_18_segment_0_clip_0000.h5
+          - Wang2023_Subj12_Subj12_walk_18_segment_0_clip_0002.h5
+          - Wang2023_Subj12_Subj12_walk_18_segment_0_clip_0006.h5
+          - Wang2023_Subj12_Subj12_walk_27_segment_0_clip_0001.h5
+          - Wang2023_Subj12_Subj12_walk_27_segment_0_clip_0004.h5
+          - Wang2023_Subj12_Subj12_walk_36_segment_0_clip_0006.h5
+          - Wang2023_Subj12_Subj12_walk_45_segment_0_clip_0005.h5
+          - Wang2023_Subj12_Subj12_walk_54_segment_0_clip_0000.h5
+          - Wang2023_Subj12_Subj12_run_81_segment_0_clip_0001.h5
+          - Wang2023_Subj12_Subj12_run_81_segment_0_clip_0004.h5
+          - Wang2023_Subj12_Subj12_lunge_segment_0_clip_0001.h5
+          - Wang2023_Subj12_Subj12_lunge_segment_0_clip_0007.h5
+          - Wang2023_Subj12_Subj12_lunge_segment_0_clip_0013.h5
+          - Wang2023_Subj12_Subj12_lunge_segment_0_clip_0019.h5
+          - Wang2023_Subj12_Subj12_squat_segment_0_clip_0000.h5
+          - Wang2023_Subj12_Subj12_squat_segment_0_clip_0005.h5
+          - Wang2023_Subj12_Subj12_jump_segment_0_clip_0002.h5
+          - Wang2023_Subj12_Subj12_jump_segment_0_clip_0003.h5
+          - Wang2023_Subj12_Subj12_land_part_1_segment_0_clip_0001.h5
+          - Wang2023_Subj12_Subj12_land_part_1_segment_0_clip_0002.h5
+
+eval_subjects: {}
+
+eval_activities: []

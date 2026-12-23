@@ -1,0 +1,76 @@
+# Torque, 500 Hz policy, seen benchmark.
+# Same as torque_seen.yaml with policy_rate_factor: 5, one action per physics step. The lookahead offsets,
+# episode_length, unroll_length and num_timesteps are multiplied by 5, and discounting and gae_lambda are the fifth
+# roots of the 100 Hz values (0.98, 0.95), so horizons and simulated time match the 100 Hz configs. Loads the released
+# GRF estimator of the benchmark (grf_res_ckpt_src).
+# Train with baselines/action_variants/train_variant.py, which implements policy_rate_factor.
+# Released checkpoints: checkpoints/action_space_variants/torque_500hz/seen/seed<0-4>/
+method: impedancemimic
+split: allact_seen
+activities:
+- walk
+- stand
+- run
+- lateral
+- flexion
+- jump
+fm_id: falisse8-v1
+env:
+  lookahead: [5, 25, 125]
+  policy_rate_factor: 5
+  grf_res_ckpt_src: checkpoints/grf_estimator/seen/grf_res.pt
+  torque_scale_prior: true
+  actuation: torque
+  observations:
+  - proprio
+  - ref_lookahead
+  - contact_lookahead
+  - contact_sim
+  - ref_grf_res
+  grf_res_epochs: 8
+  grf_res_opts: {win: [-40, -25, -15, -10, -5, 0, 1, 5, 10, 15, 25, 40], ensemble: 3, mirror: true, smooth: 1, hidden: 1024, loss: huber, max_steps: 4000}
+  cflag_source: res
+  aux_obs: [ref_grf_la]
+  priv_obs: [ref_grf]
+  grf_lookahead_offsets: [5, 25, 125]
+  rewards:
+    imitation_full: 1.0
+    grf_cop: 0.25
+    grf_shear: 0.25
+    ee: 0.15
+  rewards_schedule:
+    grf_cop: 0.5
+  solref_tc: 0.04
+  alpha_f: 2.0
+  alpha_f_per_activity:
+    walk: 4.0
+    stand: 4.0
+    run: 4.0
+    lateral: 4.0
+    flexion: 4.0
+    jump: 4.0
+  alpha_c: 5.0
+  alpha_shear: 5.0
+  cop_foot_frame: true
+  grf_gate_sim: true
+  alpha_vel: 0.02
+  contact_lookahead_offsets: [0, 5, 25, 125]
+  action_scale: 0.5
+  cuda_graph: true
+  rsi_noise_qpos: 0.05
+  rsi_noise_qvel: 0.2
+  damp_ref_vel: true
+  alpha_ee: 40.0
+  grf_rel: true
+  grf_rel_floor: 0.5
+  root_lp_w: 0.15
+  alpha_root_lp: 30.0
+  root_lp_tau: 1.0
+ppo:
+  episode_length: 2500
+  gae_lambda: 0.98979
+  unroll_length: 100
+  aux_w: 0.25
+  num_timesteps: 10000000000
+  discounting: 0.99597
+  lr_final: 3.0e-06

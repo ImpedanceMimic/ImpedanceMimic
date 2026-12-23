@@ -1,0 +1,19 @@
+# PHC under implicit damping, seen benchmark.
+# Overrides of _base.yaml: a 33 Hz policy (phc_ctrl_repeat: 3), implicit damping (phc_pd_integrator), the upstream
+# any-body training termination (phc_term_rule: any) and no power penalty (power_coeff: 0.0). The reward is PHC's own.
+# Train with baselines/phc/train_phc.py, score with baselines/phc/validate_phc.py.
+# Released checkpoints: checkpoints/existing_controllers_appendix/phc/seen/seed<0-4>/
+#
+# power_coeff: the upstream value 0.0005 was calibrated on AMASS (kinematics only, mostly moderate-speed locomotion). On
+# this corpus the reference joint power sum |tau · qdot| is 1004 W for running, against 276 W for walking and 2 W for
+# standing, so the penalty reaches -0.50 per step on running and -1.05 at jump take-off, against an imitation reward
+# capped at 1.0. The reward per step then turns negative on running data, which makes early termination optimal. The
+# term is therefore turned off.
+split: allact_seen
+activities: [walk, stand, run, lateral, flexion, jump]
+
+env:
+  phc_ctrl_repeat: 3
+  phc_pd_integrator: implicit_damping
+  phc_term_rule: any
+  power_coeff: 0.0

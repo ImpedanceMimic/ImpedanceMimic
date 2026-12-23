@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+machine.env
+/checkpoints/
+/data/
+/results/

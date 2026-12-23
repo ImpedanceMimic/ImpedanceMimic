@@ -1,0 +1,92 @@
+# SimPoE under stable PD, unseen benchmark.
+# SimPoE port (native_method: simpoe): its observation, residual-target action with meta-PD scales and root residual
+# force (simpoe_root_force, scale 500) and its episode rule, trained on the ImpedanceMimic reward (native_reward: ours
+# and the reward keys of rl/configs/impedancemimic_unseen.yaml). The discriminator and the PMCP curriculum of _base.yaml
+# are off, and the nominal gains are not inertia-scaled.
+# Train with baselines/phc/train_simpoe.py, score with baselines/phc/validate_simpoe.py.
+# Released checkpoints: checkpoints/existing_controllers/simpoe/unseen/seed<0-4>/
+split: allact_unseen
+activities:
+- walk
+- stand
+- run
+- lateral
+- flexion
+- jump
+env:
+  phc_ctrl_repeat: 3
+  inertia_scale_gains: false
+  power_coeff: 0.0
+  alpha_f: 2.0
+  alpha_f_per_activity:
+    walk: 4.0
+    stand: 4.0
+    run: 4.0
+    lateral: 4.0
+    flexion: 4.0
+    jump: 4.0
+  alpha_c: 5.0
+  alpha_shear: 5.0
+  grf_rel: true
+  grf_rel_floor: 0.5
+  grf_gate_sim: true
+  cop_foot_frame: true
+  native_force_w: {}
+  rewards_schedule:
+    grf_cop: 0.5
+  native_method: simpoe
+  amp_obs_steps: 1
+  simpoe_alpha:
+  - 60.0
+  - 0.2
+  - 300.0
+  simpoe_episode_steps: 200
+  simpoe_root_drop: 0.5
+  native_reward: ours
+  rewards:
+    imitation_full: 1.0
+    grf_cop: 0.25
+    grf_shear: 0.25
+    ee: 0.15
+  alpha_pose_norm: 0.04
+  pose_amp_norm: true
+  pose_amp_floor: 0.05
+  pose_amp_cap: 0.141
+  alpha_vel: 0.02
+  root_lp_w: 0.15
+  alpha_root_lp: 30.0
+  root_lp_tau: 1.0
+  alpha_ee: 40.0
+  simpoe_root_force: true
+  simpoe_root_force_scale: 500.0
+networks:
+  actor:
+  - 2048
+  - 1024
+  critic:
+  - 2048
+  - 1024
+  disc:
+  - 8
+  activation: relu
+  sigma_init: -2.995732273553991
+  learn_sigma: false
+ppo:
+  gamma: 0.95
+  tau: 0.95
+  e_clip: 0.2
+  learning_rate: 5.0e-05
+  actor_lr: 5.0e-05
+  critic_lr: 0.0003
+  lr_schedule: constant
+  normalize_value: false
+  critic_coef: 1.0
+  entropy_coef: 0.0
+  bounds_loss_coef: 10.0
+  mini_epochs: 10
+  horizon_length: 8
+  minibatch_size: 16384
+  task_reward_w: 1.0
+  disc_reward_w: 0.0
+  disc_coef: 0.0
+  pmcp_eval_interval: 0
