@@ -2,10 +2,11 @@
 
 Code for **ImpedanceMimic: Learned Impedance as Action Space for Force-Accurate Motion Imitation** (ICLR 2027).
 
-- Paper: https://arxiv.org/abs/2611.19153
-- Project page and video abstract: https://impedancemimic.github.io/ImpedanceMimic/
-- Checkpoints: https://huggingface.co/matthiasjammot/ImpedanceMimic
-- Evaluation set: https://huggingface.co/datasets/matthiasjammot/ImpedanceMimic-eval
+[![arXiv](https://img.shields.io/badge/arXiv-2611.19153-b31b1b.svg)](https://arxiv.org/abs/2611.19153)
+[![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://impedancemimic.github.io/ImpedanceMimic/)
+[![HF Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97-Checkpoints-yellow.svg)](https://huggingface.co/matthiasjammot/ImpedanceMimic)
+[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97-Evaluation%20Set-yellow.svg)](https://huggingface.co/datasets/matthiasjammot/ImpedanceMimic-eval)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 <p align="center">
   <a href="https://impedancemimic.github.io/ImpedanceMimic/#video">
