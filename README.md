@@ -5,7 +5,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2611.19153-b31b1b.svg)](https://arxiv.org/abs/2611.19153)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://impedancemimic.github.io/ImpedanceMimic/)
 [![HF Checkpoints](https://img.shields.io/badge/%F0%9F%A4%97-Checkpoints-yellow.svg)](https://huggingface.co/matthiasjammot/ImpedanceMimic)
-[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97-Evaluation%20Set-yellow.svg)](https://huggingface.co/datasets/matthiasjammot/ImpedanceMimic-eval)
+[![HF Dataset](https://img.shields.io/badge/%F0%9F%A4%97-Dataset-yellow.svg)](https://huggingface.co/datasets/matthiasjammot/ImpedanceMimic-data)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
 <p align="center">
@@ -60,11 +60,11 @@ The simulation runs on a GPU with MuJoCo Warp. The pinned versions are the ones 
 
 ## Evaluate the released checkpoints
 
-Download the checkpoints and the evaluation set into the repository, then run `evaluate.py` from its root.
+Download the checkpoints and the dataset into the repository, then run `evaluate.py` from its root.
 
 ```bash
 hf download matthiasjammot/ImpedanceMimic --local-dir checkpoints
-hf download matthiasjammot/ImpedanceMimic-eval --repo-type dataset --local-dir data
+hf download matthiasjammot/ImpedanceMimic-data --repo-type dataset --local-dir data
 
 python evaluate.py --list                                                   # every method and its row in the paper
 python evaluate.py --method action_spaces/impedancemimic --split seen --seed 0
@@ -100,7 +100,7 @@ concurrently rather than time-sliced.
 ## Data format
 
 The code reads everything from one folder, set with `IMPEDANCEMIMIC_DATA` or `evaluate.py --data`. The released
-evaluation set has this layout. Data in the same format can be used for training and evaluation.
+dataset has this layout, and data in the same format can be used in its place.
 
 ```
 <data>/
@@ -174,9 +174,10 @@ evaluation). `eval_subjects` lists the subjects that are only evaluated. Clips w
 
 ## Training
 
-Training needs the clips of the training subjects, which are not redistributed: the released evaluation set holds
-the evaluation clips only. Put your clips and body models in the format above and point `IMPEDANCEMIMIC_DATA` to
-the folder (see `machine.env.example`).
+The dataset holds the training clips of both benchmarks next to the evaluation clips, 8,493 human clips in total. Its
+`clips.csv` marks every clip as `train` or `eval` for each benchmark, and the split files in `rl/splits/` make the same
+selection from the subject and file names. Point `IMPEDANCEMIMIC_DATA` to the dataset folder (see
+`machine.env.example`), or to your own clips and body models in the format above.
 
 ```bash
 python rl/train.py --config impedancemimic_seen --seed 0
@@ -197,10 +198,17 @@ checkpoints' `index.csv` gives the file, and the table below the script that tra
 
 Configurations that reuse the frozen GRF estimator read it from `checkpoints/grf_estimator/`.
 
+## Acknowledgements
+
+This work has been made possible in part by a gift from the Chan Zuckerberg Initiative Foundation to establish the
+Kempner Institute for the Study of Natural and Artificial Intelligence at Harvard University.
+
+Matthias Jammot is supported by the Luxembourg National Research Fund (FNR) through an AFR PhD Fellowship.
+
 ## License
 
 The code is released under the Apache License 2.0 (`LICENSE`). The parts ported from PHC and GaitDynamics keep their
-licences, reproduced in `THIRD_PARTY_NOTICES.md`. The checkpoints are released under CC BY 4.0. The evaluation set
+licences, reproduced in `THIRD_PARTY_NOTICES.md`. The checkpoints are released under CC BY 4.0. The dataset
 keeps the terms of its source datasets, which its dataset card lists.
 
 ## Citation
